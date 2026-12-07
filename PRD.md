@@ -1,0 +1,119 @@
+# PRD.md — Portofolio UI/UX Kevin De Rafael
+
+> v1.1 · 2026-12-07 · Pemilik: Kevin De Rafael Rio Aryanto
+> Situs portofolio desain web UI/UX untuk klien freelance (order masuk lewat rekan desainer grafis). Terpisah dari portofolio AI Engineer.
+
+---
+
+## 1. Tujuan
+
+1. Dalam **8 detik pertama**, klien paham: *siapa Kevin, apa yang ia kerjakan (desain web UI/UX yang sampai live), dan kenapa layak dihubungi.*
+2. Menunjukkan **cara berpikir**, bukan hanya hasil: setiap proyek memperlihatkan masalah → keputusan → hasil terukur.
+3. Memberi kesan **kreatif dan matang secara teknis** lewat satu pengalaman 3D interaktif yang punya makna, tanpa mengorbankan kecepatan dan aksesibilitas.
+4. Satu ajakan utama: **hubungi lewat email**.
+
+## 2. Audiens
+
+| Siapa | Yang dicari | Konsekuensi desain |
+|---|---|---|
+| Pemilik usaha / UMKM (klien akhir) | Contoh hasil yang bisa dibuka, kesan profesional, cara menghubungi | Screenshot besar, tombol live demo, kontak email selalu mudah dijangkau |
+| Rekan desainer grafis (perantara) | Link yang bisa langsung diteruskan ke klien | Satu URL rapi, cepat dibuka di HP, bahasa Indonesia |
+
+Mayoritas dibuka dari **HP** (link dari WhatsApp) → desain mobile-first.
+
+## 3. Identitas
+
+- Nama tampilan: **Kevin De Rafael**. Nama lengkap hanya di bagian Tentang.
+- Peran: **Desainer UI/UX** (yang juga membangun desainnya sampai live).
+- Bahasa: **Indonesia** saja.
+- Jasa dan harga: **tidak ditampilkan** di versi ini.
+
+## 4. Halaman
+
+| URL | Isi |
+|---|---|
+| `/` | Beranda (lihat §5) |
+| `/karya/wastu-bali/` | Halaman proyek Wastu Bali |
+| `/karya/arkana/` | Halaman proyek ARKANA |
+| `/404.html` | Halaman tidak ditemukan, tetap bergaya situs |
+
+## 5. Beranda (urutan section)
+
+1. **Hero 3D**: nama, peran, satu kalimat posisi, tombol "Lihat karya" + "Hubungi saya". Latar: kepingan token 3D (DESIGN.md §7).
+2. **Karya**: 2 kartu proyek besar (01 Wastu Bali, 02 ARKANA) dengan gambar, judul, tag, satu kalimat hasil.
+3. **Cara saya bekerja**: 4 langkah (Audit → Sistem → Bangun → Uji), masing-masing 1–2 kalimat, diambil dari proses nyata kedua proyek.
+4. **Tentang**: foto, paragraf singkat, alat yang dipakai.
+5. **Kontak**: ajakan besar + tombol "Kirim email" dan "Salin email".
+6. **Footer**: © 2026, link ke portofolio AI Engineer (https://kevinderafael.vercel.app), kredit font/ikon.
+
+## 6. Halaman proyek (template sama untuk keduanya)
+
+1. Judul, label jenis proyek, tahun, peran, alat.
+2. Mockup utama dalam bingkai laptop + HP.
+3. **Ringkasan**: masalah → solusi → hasil (2–3 kalimat + 3 angka).
+4. **Konteks**: kondisi awal (Wastu Bali: screenshot sebelum/sesudah dengan slider geser).
+5. **Proses**: 3–5 langkah, masing-masing dengan screenshot.
+6. **Sistem desain**: palet yang bisa diklik untuk menyalin hex, spesimen font, contoh komponen.
+7. **Keputusan penting**: 3–4 keputusan + alasannya.
+8. **Hasil**: angka (Lighthouse, ukuran, dll.), lalu tombol **Live demo** / **Lihat prototype Figma** + link repo GitHub (Wastu Bali).
+9. **Proyek berikutnya**: kartu ke proyek lainnya.
+
+### Isi per proyek
+
+| | Wastu Bali | ARKANA |
+|---|---|---|
+| Label | Redesign tugas kampus · hotel fiktif | Proyek konsep · perusahaan fiktif |
+| Peran | Desainer UI/UX + front-end developer | Desainer UI/UX |
+| Alat | Claude, Claude Code, Playwright, Lighthouse, Vercel | Figma, FigCraft, Claude, Claude Code |
+| Tombol | Live demo: https://wastu-bali.vercel.app · Repo: https://github.com/HachiVin/wastu-bali | Lihat prototype (versi Indonesia): https://www.figma.com/proto/OU1kq1oOXSSaZlYTRnBvBM/ARKANA-%E2%80%94-Landing-Page?node-id=16-1064&viewport=162%2C321%2C0.39&t=u6xTWmgmckn0hXYU-1&scaling=scale-down&content-scaling=fixed&page-id=4%3A4 |
+| Sumber isi | Studi kasus Wastu Bali (Claude Doc) + DESIGN.md + decisions.md | Studi kasus ARKANA (Claude Doc) + PRD/DESIGN.md ARKANA |
+| Screenshot | Diambil Claude Code dari situs live (desktop 1440, HP 390, per section) | Export PNG 2x dari Figma oleh Kevin → `assets-source/arkana/` |
+
+**Kejujuran:** kedua proyek diberi label jelas sebagai proyek konsep/fiktif. Tidak ada logo klien, testimoni, atau angka karangan. Semua angka di halaman proyek berasal dari dokumen proyek.
+
+## 7. Kontak
+
+- Email: **kevinaryanto6103@gmail.com** (tidak memakai WhatsApp di versi ini).
+- Tombol **"Kirim email"** → `mailto:kevinaryanto6103@gmail.com?subject=Diskusi%20desain%20website` (subjek terisi otomatis).
+- Tombol **"Salin email"** di sebelahnya → salin alamat ke clipboard + pesan kecil "Email disalin" (`aria-live`), untuk pengunjung tanpa aplikasi email.
+- Alamat email juga tertulis sebagai teks biasa (bisa dipilih dan disalin manual).
+- Tampil di: navbar ("Hubungi saya" → lompat ke section Kontak), section Kontak, akhir setiap halaman proyek, footer.
+
+## 8. Persyaratan non-fungsional
+
+| Area | Target |
+|---|---|
+| Performa | Lighthouse Performance ≥ 90 desktop, ≥ 85 HP (beranda dengan 3D); ≥ 90 halaman proyek. LCP < 2,5 s di HP |
+| Aksesibilitas | Lighthouse Accessibility 100; semua konten dan navigasi jalan tanpa 3D; kontras sesuai DESIGN.md |
+| SEO | Lighthouse SEO 100; meta + Open Graph image per halaman (preview cantik saat link dibagikan di WhatsApp) |
+| Responsif | 360–1920 px tanpa scroll horizontal |
+| Gerak | `prefers-reduced-motion` dihormati: 3D diganti gambar diam, animasi scroll dimatikan |
+| Biaya | Semua alat dan layanan gratis; tanpa metode pembayaran |
+
+## 9. Teknologi
+
+- **Vite** (build statis) + JavaScript tanpa framework UI.
+- **Three.js** untuk hero 3D; **GSAP** (gratis, termasuk ScrollTrigger dan SplitText) untuk animasi.
+- **View Transitions API** untuk transisi antarhalaman (fallback: tanpa transisi).
+- Font: Panchang via CDN Fontshare; Familjen Grotesk dan Fragment Mono di-host sendiri (lisensi OFL).
+- Ikon: Lucide.
+- Repo publik `HachiVin/design-portfolio` → Vercel (Hobby), alamat `kevinderafael-design.vercel.app`.
+
+## 10. Di luar lingkup (versi ini)
+
+Daftar jasa dan harga, blog, bahasa Inggris, form kontak, CMS, proyek Pasar Jongke.
+
+## 11. Aset yang dibutuhkan
+
+| Aset | Dari | Status |
+|---|---|---|
+| Foto profil (menghadap depan, latar putih) | Kevin | ✅ ada |
+| Foto wisuda (opsional, bagian Tentang) | Kevin | ✅ ada |
+| Export PNG 2x frame ARKANA (landing penuh, hero, halaman komponen, halaman token, 2–3 section terbaik) | Kevin | ✅ ada |
+| Link prototype Figma ARKANA versi Indonesia | Kevin | ✅ ada (§6) |
+| Screenshot Wastu Bali | Claude Code (Playwright) | ⏳ |
+| Paragraf Tentang (disetujui Kevin) | Draf Claude → Kevin | ⏳ |
+
+## 12. Changelog
+- v1.1 (2026-12-07): kontak lewat email (bukan WhatsApp); link prototype ARKANA versi Indonesia; status aset diperbarui.
+- v1.0 (2026-12-07): dokumen awal.

@@ -1,0 +1,130 @@
+/* tokens.css: token DESIGN.md v1.1 §2–4. Sumber kebenaran tetap DESIGN.md;
+   ubah dokumennya dulu sebelum mengubah nilai di sini.
+   Ukuran fluid: interpolasi linear dari viewport 360px ke 1440px. */
+
+:root {
+  /* ── §2 Warna ─────────────────────────────── */
+  --kertas:  #F2EFE8; /* latar utama */
+  --tinta:   #141414; /* teks utama, latar section gelap */
+  --kobalt:  #2B3BF0; /* aksen tunggal: link, tombol utama, sorotan */
+  --abu:     #5E5C57; /* teks sekunder, label mono */
+  --mentega: #F2C94C; /* HANYA di latar tinta */
+  --garis:   #D9D4C9; /* garis pemisah dekoratif */
+
+  /* Peran (alias semantik) */
+  --color-bg:         var(--kertas);
+  --color-text:       var(--tinta);
+  --color-text-muted: var(--abu);
+  --color-accent:     var(--kobalt);
+  --color-on-accent:  var(--kertas);
+  --color-rule:       var(--garis);
+  --color-focus:      var(--kobalt);
+
+  /* ── §3 Tipografi: keluarga ───────────────── */
+  --font-display: 'Panchang', 'Familjen Grotesk', system-ui, sans-serif;
+  --font-body:    'Familjen Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:    'Fragment Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* ── §3 Tipografi: skala ──────────────────── */
+  /* Display: Panchang 700, nama di hero */
+  --text-display:    clamp(2.75rem, 9vw, 8rem);           /* 44 → 128 */
+  --leading-display: 0.95;
+  --tracking-display: -0.02em;
+
+  /* H1: Panchang 500, judul halaman proyek */
+  --text-h1:    clamp(2.25rem, 5vw, 4.5rem);              /* 36 → 72 */
+  --leading-h1: 1.0;
+  --tracking-h1: -0.01em;
+
+  /* H2: Panchang 500, judul section */
+  --text-h2:    clamp(1.75rem, 3.5vw, 3rem);              /* 28 → 48 */
+  --leading-h2: 1.05;
+  --tracking-h2: 0;
+
+  /* H3: Familjen 600, judul kartu/langkah */
+  --text-h3:    clamp(1.375rem, 1.2917rem + 0.3704vw, 1.625rem); /* 22 → 26 */
+  --leading-h3: 1.25;
+  --tracking-h3: -0.01em;
+
+  /* Lead: Familjen 400 */
+  --text-lead:    clamp(1.125rem, 1.0625rem + 0.2778vw, 1.3125rem); /* 18 → 21 */
+  --leading-lead: 1.55;
+
+  /* Body: Familjen 400 */
+  --text-body:    clamp(1rem, 0.9792rem + 0.0926vw, 1.0625rem);    /* 16 → 17 */
+  --leading-body: 1.65;
+
+  /* Label: Fragment Mono 400, huruf kecil */
+  --text-label:    clamp(0.8125rem, 0.7917rem + 0.0926vw, 0.875rem); /* 13 → 14 */
+  --leading-label: 1.4;
+  --tracking-label: 0.02em;
+
+  /* Button: Familjen 500 */
+  --text-button:    1rem; /* 16 */
+  --leading-button: 1;
+
+  --measure: 62ch; /* lebar maks paragraf */
+
+  /* ── §4 Spasi ─────────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+  --space-11: 192px;
+
+  /* ── §4 Grid & tata letak ─────────────────── */
+  --container-max: 1320px;
+  --gutter:        20px;  /* padding samping: HP */
+  --grid-columns:  12;
+  --grid-gap:      24px;
+  --section-gap:   96px;  /* jarak section: HP */
+
+  /* ── §4 Bentuk ────────────────────────────── */
+  --radius-card: 20px;    /* gambar & kartu */
+  --radius-pill: 999px;   /* tombol */
+  --shadow: none;         /* tanpa bayangan */
+
+  /* ── §5.2 Tombol ──────────────────────────── */
+  --button-height:    52px;
+  --button-height-sm: 44px;
+  --touch-min:        44px;
+
+  /* ── §10 Fokus ────────────────────────────── */
+  --focus-width:  2px;
+  --focus-offset: 3px;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  :root {
+    --gutter:      48px;
+    --section-gap: 160px;
+  }
+}
+
+/* Section gelap (Kontak, footer): fokus mentega, link mentega/kertas (DESIGN §2, §10) */
+.on-tinta {
+  --color-bg:         var(--tinta);
+  --color-text:       var(--kertas);
+  --color-text-muted: var(--garis);
+  --color-accent:     var(--mentega);
+  --color-focus:      var(--mentega);
+}

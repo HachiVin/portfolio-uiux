@@ -1,0 +1,6 @@
+/* Font yang di-host sendiri (OFL-1.1, lihat /licenses). Subset latin saja: konten berbahasa Indonesia.
+   Panchang TIDAK di sini: dimuat dari CDN Fontshare lewat <link> di <head> (DESIGN.md §3). */
+@import '@fontsource/familjen-grotesk/latin-400.css';
+@import '@fontsource/familjen-grotesk/latin-500.css';
+@import '@fontsource/familjen-grotesk/latin-600.css';
+@import '@fontsource/fragment-mono/latin-400.css';
