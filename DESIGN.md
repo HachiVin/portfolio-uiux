@@ -1,16 +1,16 @@
 # DESIGN.md — Portofolio UI/UX Kevin De Rafael
 
-> v1.2 · 2026-12-08 · Konsep: **"Spesimen"** — situs ini dibaca seperti lembar spesimen desainer: kertas, tinta, satu warna kobalt, dan label sistem. Pesannya: *Kevin membangun antarmuka dari sistem, bukan asal tempel.*
+> v1.3 · 2026-12-08 · Konsep: **"Spesimen"** — situs ini dibaca seperti lembar spesimen desainer: kertas, tinta, satu warna kobalt. Hero: **"Dek karya 3D"** — empat layar karya asli bertumpuk dalam ruang 3D di atas tinta. Pesannya: *Kevin membangun antarmuka dari sistem, bukan asal tempel, dan hasilnya benar-benar live.*
 > Dokumen ini sumber kebenaran tampilan. Kode yang berbeda dengan dokumen = ubah dokumennya dulu.
 
 ---
 
 ## 1. Prinsip
 
-1. **Karya adalah bintangnya.** 3D hanya di hero; begitu masuk ke karya, tampilan tenang dan screenshot tampil besar.
-2. **Satu ide, dijalankan konsisten.** Kepingan token → menyusun antarmuka. Di beranda ide ini hidup di hero 3D; di halaman proyek ia muncul sebagai spesimen (palet, font, komponen) dengan data mono (`#2B3BF0`, `16/24`). Tidak ada label hiasan bergaya token di atas judul.
+1. **Karya adalah bintangnya.** Bahkan hero berisi karya asli (dek 4 layar), bukan hiasan abstrak. 3D hanya di hero; begitu masuk ke section Karya, tampilan tenang dan screenshot tampil besar.
+2. **Satu ide, dijalankan konsisten.** Layar karya adalah benda yang bisa dipegang: di hero ia bertumpuk dalam dek, lalu (fase 3) mendarat menjadi kartu proyek. Di halaman proyek ide "spesimen" muncul sebagai palet, font, dan komponen dengan data mono (`#2B3BF0`, `16/24`). Tidak ada label hiasan bergaya token di atas judul.
 3. **Gerak punya alasan.** Setiap animasi menjelaskan sesuatu (menyusun, membuka, membandingkan), bukan sekadar hiasan.
-4. **Cepat dan terbaca dulu.** Konten tampil sebelum 3D; tanpa 3D pun situs tetap utuh.
+4. **Cepat dan terbaca dulu.** Teks hero dan kartu depan tampil tanpa menunggu animasi; tanpa gerak pun situs tetap utuh.
 
 ## 2. Warna
 
@@ -18,10 +18,10 @@
 |---|---|---|
 | `--kertas` | `#F2EFE8` | Latar utama |
 | `--kertas-redup` | `#E4E0D7` | Panel di atas kertas: latar kartu proyek (bingkai laptop) |
-| `--tinta` | `#141414` | Teks utama, latar section gelap (Kontak, footer) |
-| `--kobalt` | `#2B3BF0` | Aksen tunggal: link, tombol utama, kepingan 3D utama, sorotan |
+| `--tinta` | `#141414` | Teks utama, latar section gelap (Hero, Kontak, footer) |
+| `--kobalt` | `#2B3BF0` | Aksen di latar kertas: link, tombol utama, sorotan |
 | `--abu` | `#5E5C57` | Teks sekunder, teks kecil / meta |
-| `--mentega` | `#F2C94C` | Kepingan 3D dan sorotan **di latar tinta saja** |
+| `--mentega` | `#F2C94C` | Aksen di latar tinta **saja**: peran di hero, tombol utama, link, fokus |
 | `--garis` | `#D9D4C9` | Garis pemisah dekoratif (bukan border yang wajib terlihat) |
 
 ### Pasangan yang boleh (WCAG AA, sudah dihitung)
@@ -38,7 +38,19 @@
 | abu | kertas-redup | 5,1 |
 | kobalt | kertas-redup | 5,3 |
 
-**Dilarang:** mentega untuk teks di atas kertas (1,4:1); kobalt untuk teks di atas tinta (2,6:1) → di section gelap, link memakai mentega atau kertas bergaris bawah.
+**Dilarang:** mentega untuk teks di atas kertas (1,4:1); kobalt untuk teks atau tombol di atas tinta (2,6:1) → di section gelap, aksen memakai mentega dan link memakai mentega atau kertas bergaris bawah.
+
+### Warna per area
+
+| Area | Latar | Teks | Aksen |
+|---|---|---|---|
+| Hero | tinta | kertas | Peran "Desainer UI/UX" mentega (11,6:1); tombol utama mentega + teks tinta (11,6:1); tombol sekunder border + teks kertas (16,0:1) |
+| Navbar di atas hero | transparan (tinta di belakangnya) | kertas | Tombol "Hubungi saya" mentega + teks tinta |
+| Navbar setelah lewat hero | kertas | tinta | Tombol "Hubungi saya" kobalt + teks kertas |
+| Karya, Proses, Tentang | kertas | tinta | kobalt |
+| Kontak + footer | tinta | kertas | mentega |
+
+Ritme section: **Hero (tinta) → Karya, Proses, Tentang (kertas) → Kontak + footer (tinta).**
 
 **Semua warna di CSS lewat token.** Tidak ada hex, `rgb()`, atau `color-mix()` di luar `tokens.css`; butuh warna baru → tambahkan token di sini dulu.
 
@@ -48,7 +60,7 @@ Palet tiap proyek (Wastu Bali, ARKANA) tampil **hanya di dalam halaman proyeknya
 
 | Peran | Font | Sumber | Weight |
 |---|---|---|---|
-| Nama di hero (satu-satunya) | **Panchang** | Fontshare (CDN resmi, jangan di-host di repo) | 500 saja |
+| Nama di hero (satu-satunya) | **Anybody** (variabel: wdth 50–150, wght 100–900) | Google Fonts, OFL → di-host sendiri (`@fontsource-variable/anybody`) | wdth 72, wght 820 |
 | Semua judul, isi, UI | **Familjen Grotesk** | Google Fonts, OFL → di-host sendiri (woff2) | 400, 500, 600 |
 | Data di halaman proyek | **Fragment Mono** | Google Fonts, OFL → di-host sendiri | 400 |
 
@@ -68,7 +80,7 @@ Palet tiap proyek (Wastu Bali, ARKANA) tampil **hanya di dalam halaman proyeknya
 
 | Gaya | Ukuran (HP → desktop) | Font | Line-height | Tracking | Pakai untuk |
 |---|---|---|---:|---:|---|
-| Display | `clamp(48px, 7vw, 104px)` | Panchang 500 | 0.92 | −0.02em | **Hanya** nama di hero |
+| Display | `clamp(56px, 11vw, 176px)` | Anybody wdth 72 · wght 820 | 0.86 | −0.01em | **Hanya** nama di hero |
 | Peran | 20 → 22px | Familjen 500 | 1.3 | 0 | "Desainer UI/UX" di bawah nama |
 | H1 | `clamp(34px, 4.2vw, 56px)` | Familjen 500 | 1.05 | −0.02em | Judul halaman proyek |
 | H2 | `clamp(30px, 3.2vw, 44px)` | Familjen 500 | 1.1 | −0.02em | Judul section |
@@ -80,10 +92,11 @@ Palet tiap proyek (Wastu Bali, ARKANA) tampil **hanya di dalam halaman proyeknya
 | Data | 14px | Fragment Mono 400 | 1.4 | 0 | Hex di spesimen palet, ukuran di spesimen font (halaman proyek saja) |
 | Tombol | 16px | Familjen 500 | 1 | 0 | Tombol |
 
-- Panchang **hanya** untuk nama di hero, weight 500. Tidak untuk judul section, judul proyek, angka, atau hiasan.
+- Anybody **hanya** untuk nama di hero (`font-variation-settings: "wdth" 72, "wght" 820`). Tidak untuk judul section, judul proyek, angka, atau hiasan. Animasi masuk: `wdth` 150 → 72.
 - Fragment Mono **hanya** untuk data di halaman proyek. Tidak ada teks mono di beranda.
 - Teks kecil memakai huruf normal (tanpa kapital paksa atau huruf kecil paksa, tanpa tracking renggang).
-- Fallback metrik untuk Panchang (`size-adjust` Arial 154%, Roboto 166%) supaya nama tidak berganti baris saat font CDN masuk (CLS).
+- Fallback metrik untuk Anybody (`size-adjust` diukur dari lebar nama pada wdth 72/wght 820 terhadap Arial dan Roboto) supaya nama tidak berganti baris saat font masuk (CLS).
+- Tidak ada font dari CDN pihak ketiga; semua font di-host sendiri.
 - Paragraf maks **62ch**.
 
 ## 4. Grid, spasi, bentuk
@@ -91,22 +104,24 @@ Palet tiap proyek (Wastu Bali, ARKANA) tampil **hanya di dalam halaman proyeknya
 - Skala spasi: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 · 192.
 - Kontainer maks 1320px; padding samping 20 (HP) · 32 (tablet) · 48 (desktop).
 - Grid 12 kolom, gap 24. Jarak section 96 (HP) · 160 (desktop).
-- **Garis bantu** (ciri "spesimen"): dua garis vertikal tipis `--garis` di tepi kiri dan kanan kontainer pada desktop, diletakkan di tengah gutter supaya tidak pernah menimpa teks. Tanpa garis tengah, tanpa label pojok section. Dekoratif, `aria-hidden`.
-- Radius: gambar & kartu **20**; tombol **pill**; kepingan 3D bervariasi.
-- Bayangan: tidak ada. Kedalaman datang dari 3D dan tumpukan bingkai perangkat.
+- Ritme latar: Hero tinta → Karya, Proses, Tentang kertas → Kontak + footer tinta.
+- **Garis bantu** (ciri "spesimen"): dua garis vertikal tipis `--garis` di tepi kiri dan kanan kontainer pada desktop, diletakkan di tengah gutter supaya tidak pernah menimpa teks. Hanya di section berlatar kertas. Tanpa garis tengah, tanpa label pojok section. Dekoratif, `aria-hidden`.
+- Radius: gambar & kartu **20** (kartu dek hero **14**); tombol **pill**.
+- Bayangan: tidak ada. Kedalaman datang dari perspektif 3D, transparansi kartu belakang, dan tumpukan bingkai perangkat.
 
 ## 5. Komponen
 
 ### 5.1 Navbar
-- Kiri: "Kevin De Rafael" (Familjen 600). Kanan: Karya · Tentang · tombol pill kobalt "Hubungi saya" (ikon `mail`) yang melompat ke section Kontak.
-- Latar kertas transparan → solid + garis bawah setelah scroll. HP: link disembunyikan, tinggal nama + tombol ikon `mail` (44×44) ke section Kontak.
+- Kiri: "Kevin De Rafael" (Familjen 600). Kanan: Karya · Tentang · tombol pill "Hubungi saya" (ikon `mail`) yang melompat ke section Kontak.
+- Dua keadaan: **di atas hero** latar transparan, teks kertas, tombol mentega + teks tinta, fokus mentega; **setelah lewat hero** latar kertas solid + garis bawah, teks tinta, tombol kobalt + teks kertas, fokus kobalt. HP: link disembunyikan, tinggal nama + tombol ikon `mail` (44×44) ke section Kontak.
 
 ### 5.2 Tombol
 | Varian | Latar | Teks | Border |
 |---|---|---|---|
 | Primary | kobalt | kertas | – |
 | Secondary | transparan | tinta | 1px tinta |
-| On-dark | mentega | tinta | – |
+| Primary on-dark (hero, Kontak) | mentega | tinta | – |
+| Secondary on-dark | transparan | kertas | 1px kertas |
 - Tinggi 52 (kecil 44), pill, ikon panah opsional.
 - **Magnetic hover** (desktop, pointer halus): tombol bergeser ≤ 6px mengikuti kursor; mati di reduced-motion.
 
@@ -140,7 +155,7 @@ Palet tiap proyek (Wastu Bali, ARKANA) tampil **hanya di dalam halaman proyeknya
 - Tidak ada tombol mengambang (FAB).
 
 ### 5.11 Footer
-- Latar tinta. Nama + kalimat penutup, link portofolio AI Engineer, © 2026, kredit (Panchang/Fontshare, Familjen Grotesk & Fragment Mono/Google Fonts, Lucide, Three.js, GSAP).
+- Latar tinta. Nama + kalimat penutup, link portofolio AI Engineer, © 2026, kredit (Anybody, Familjen Grotesk & Fragment Mono/Google Fonts, Lucide, GSAP).
 
 ## 6. Gerak (umum)
 
@@ -154,30 +169,41 @@ Palet tiap proyek (Wastu Bali, ARKANA) tampil **hanya di dalam halaman proyeknya
 
 `prefers-reduced-motion: reduce` → semua di atas dimatikan; konten langsung tampil.
 
-## 7. Hero 3D — "Token menyusun antarmuka"
+## 7. Hero — "Dek karya 3D"
 
-### 7.1 Isi adegan
-- ±36 kepingan (HP: 14), 4 jenis bentuk dari "bahan" design system:
-  - **Swatch**: tabung pipih (seperti chip warna) — kobalt, mentega, tinta, kertas.
-  - **Huruf**: panel tipis bertuliskan "Aa" (tekstur kanvas dari Familjen Grotesk 600).
-  - **Tombol**: kapsul (pill) kobalt.
-  - **Kartu**: kotak tipis membulat warna kertas dengan 2 garis abu.
-- Material: matte (roughness tinggi), satu cahaya utama hangat + ambient. Tanpa refleksi kaca, tanpa neon, tanpa partikel berkilau.
+### 7.1 Isi
+- Latar tinta. Kiri/atas: nama (Display), peran "Desainer UI/UX" (mentega), lead, tombol "Lihat karya" (primary on-dark) + "Hubungi saya" (secondary on-dark). Kanan/bawah: dek.
+- **Dek** = 4 kartu berisi layar karya asli (screenshot 16:10), urutan dari depan ke belakang:
+  1. Wastu Bali · beranda (paling depan) → `/karya/wastu-bali/`
+  2. ARKANA · hero → `/karya/arkana/`
+  3. Wastu Bali · halaman Suite → `/karya/wastu-bali/`
+  4. ARKANA · katalog → `/karya/arkana/`
+- Ruang 3D **CSS** (tanpa WebGL): wadah `perspective: ~1800px`; dek `transform-style: preserve-3d`; kartu ke-*i* `translateZ(−110px × i)`, rotasi z kecil berbeda per kartu, sedikit geser x/y; kartu belakang makin transparan (opacity ±1 → 0,55).
+- Kartu: radius 14, tanpa bayangan, garis tepi 1px `--abu` (terlihat halus di atas tinta). Caption nama proyek (teks kecil) muncul saat kartu di-hover/fokus.
+- Di bawah dek, teks kecil: "4 layar dari 2 proyek" (desktop menambah "· gerakkan kursor").
 
 ### 7.2 Storyboard
+
 | Fase | Pemicu | Yang terjadi |
 |---|---|---|
-| A. Melayang | Halaman dibuka | Kepingan melayang pelan, berputar sedikit; nama + kalimat tampil di atasnya (teks HTML biasa, bukan di dalam 3D). |
-| B. Bereaksi | Kursor bergerak (desktop) / miring HP diabaikan | Kepingan di dekat kursor terdorong menjauh lembut lalu kembali; kamera sedikit mengikuti kursor (parallax ≤ 3°). |
-| C. Menyusun | Scroll 0 → 100% tinggi hero (ScrollTrigger, scrub) | Kepingan bergerak ke posisi grid dan membentuk **wireframe halaman web**: bar navigasi (pill), blok hero (kartu besar), 3 kartu, tombol kobalt. Teks kecil muncul: "token → komponen → antarmuka". |
-| D. Selesai | Akhir hero | Wireframe memudar, section Karya muncul di posisi yang sama (kesan "antarmuka itu jadi nyata"). |
+| 1. Masuk | Halaman dibuka | Kartu terbang masuk dari kedalaman berurutan (stagger, belakang → depan); nama dianimasikan `font-variation-settings` `wdth` 150 → 72. Teks lain tampil langsung. |
+| 2. Hidup | Desktop, pointer halus | Seluruh dek berputar ikut kursor: `rotateY` −20° ± 14°, `rotateX` 10° ± 8°, dihaluskan dengan lerp. Kartu yang di-hover/fokus maju `translateZ +40px` dan menampilkan caption nama proyek. |
+| 3. Menembus | Desktop, scroll (ScrollTrigger, hero di-pin ±150vh, scrub) | Kartu menyebar di sumbu Z melewati kamera; latar tinta → kertas; kartu Wastu Bali dan ARKANA mendarat ke posisi kartu proyek di section Karya (GSAP Flip), dua lainnya memudar. |
+
+- **HP / layar sentuh:** tanpa pin dan tanpa ikut kursor; dek statis miring + animasi masuk sederhana. Fase 3 tidak ada.
+- **`prefers-reduced-motion: reduce`:** semua statis (dek miring diam, nama langsung wdth 72), konten langsung tampil.
 
 ### 7.3 Aturan performa
-- Kanvas dimuat **setelah** teks hero tampil (dynamic import), dengan poster PNG statis sebagai pengganti sementara.
-- DPR maks 1,5; satu draw call per jenis bentuk (InstancedMesh); render berhenti saat hero tidak terlihat atau tab tidak aktif.
-- HP: 14 kepingan, tanpa reaksi kursor, fase C disederhanakan (kepingan menyusun tanpa wireframe detail).
-- `prefers-reduced-motion` atau WebGL tidak tersedia → tampilkan **gambar statis wireframe** (poster), tanpa kanvas.
-- Kanvas `aria-hidden="true"`; semua makna ada di teks HTML.
+- Animasi hanya `transform` dan `opacity` (plus `font-variation-settings` sekali di fase 1).
+- `will-change` hanya dipasang selama animasi berjalan, lalu dilepas.
+- Ikut-kursor memakai `requestAnimationFrame` + lerp; loop berhenti saat hero tidak terlihat (IntersectionObserver) atau tab tidak aktif, dan saat gerak sudah diam.
+- Gambar kartu: WebP dengan `srcset` sesuai ukuran tampil; gambar kartu depan **tidak lazy** dan `fetchpriority="high"` (LCP); tiga lainnya lazy.
+- Teks hero dirender HTML biasa sejak awal; animasi masuk tidak boleh menahan LCP (nama tidak dimulai dari `opacity: 0`).
+
+### 7.4 Aksesibilitas
+- Tiap kartu adalah link ke halaman proyeknya, dengan alt deskriptif; fokus keyboard terlihat (outline mentega) dan memicu efek yang sama dengan hover.
+- Dek tidak wajib untuk memahami isi: section Karya memuat link yang sama.
+- Rotasi ikut-kursor dekoratif; tidak ada informasi yang hanya muncul lewat gerak.
 
 ## 8. Halaman proyek — tata letak
 
@@ -191,14 +217,14 @@ Palet tiap proyek (Wastu Bali, ARKANA) tampil **hanya di dalam halaman proyeknya
 
 - Screenshot: WebP + fallback JPG, `srcset` 640/1024/1600/2400, lazy kecuali di layar pertama.
 - Foto profil: dipotong (latar transparan), diberi **duotone tinta–kertas**; hover desktop → warna asli muncul perlahan.
-- Open Graph image 1200×630 per halaman: beranda = nama dalam Panchang 500; halaman proyek = judul dalam Familjen 500. Di atas kertas + satu kepingan kobalt.
+- Open Graph image 1200×630 per halaman: beranda = nama dalam Anybody (wdth 72, wght 820) di atas tinta + potongan dek; halaman proyek = judul dalam Familjen 500 di atas kertas.
 
 ## 10. Aksesibilitas (wajib)
 
 - Satu H1 per halaman, urutan heading benar, `lang="id"`, skip link.
 - Fokus keyboard terlihat: outline 2px kobalt (di latar tinta: mentega), offset 3px.
 - Target sentuh ≥ 44×44. Teks isi 17px; teks kecil 14px hanya untuk meta.
-- Semua interaksi (slider, salin hex, tilt) punya padanan keyboard atau tidak wajib untuk memahami isi.
+- Semua interaksi (dek hero, slider, salin hex, tilt) punya padanan keyboard atau tidak wajib untuk memahami isi.
 
 ## 11. Hindari
 
@@ -207,11 +233,13 @@ Palet tiap proyek (Wastu Bali, ARKANA) tampil **hanya di dalam halaman proyeknya
 - Teks kapital renggang, emoji sebagai ikon, "Hi, I'm…", copy generik ("passionate designer", "pengalaman tak terlupakan").
 - Eyebrow / label mono di atas judul (`desainer ui/ux · indonesia` di atas H1, dst.).
 - Penomoran section bergaya "0X / nama" (`01 / karya`, `02 / proses`).
-- Font display di lebih dari satu level (Panchang untuk nama **saja**).
+- Font display di lebih dari satu level (Anybody untuk nama **saja**).
+- WebGL/Three.js untuk hero (dek dibuat dengan CSS 3D); font dari CDN pihak ketiga.
 - Logo klien, testimoni, angka, atau penghargaan karangan.
 - Mockup perangkat bermerek (logo Apple, dsb.).
 
 ## 12. Changelog
+- v1.3 (2026-12-08): konsep hero diganti dari "Token menyusun antarmuka" (Three.js) ke **"Dek karya 3D"** (CSS 3D + GSAP): §7 ditulis ulang total (isi, storyboard 3 fase, versi HP, reduced-motion, performa, aksesibilitas). Font display Panchang (Fontshare) → Anybody variabel, di-host sendiri, wdth 72 · wght 820, `clamp(56px, 11vw, 176px)`, lh 0.86. Hero berlatar tinta; tabel warna per area + ritme section; navbar dua keadaan; varian tombol on-dark. Semua rencana Three.js/WebGL dihapus.
 - v1.2 (2026-12-08): tipografi ditata ulang. Panchang 500 hanya untuk nama di hero, `clamp(48px, 7vw, 104px)`; semua H1/H2/judul Kontak pakai Familjen 500; skala ukuran ±1,25 sebagai token (`--step--1`…`--step-5`); teks kecil Familjen 14px abu menggantikan label mono; Fragment Mono hanya data di halaman proyek. Peran "Desainer UI/UX" di bawah nama. Hapus eyebrow dan label pojok section. Garis bantu tinggal tepi kiri/kanan (di tengah gutter). Token baru `--kertas-redup`; semua warna CSS wajib lewat token. Kartu proyek: laptop ±85%, label tanpa nomor urut. §11 ditambah.
 - v1.1 (2026-12-07): kontak lewat email; FAB WhatsApp diganti blok kontak dengan tombol Kirim/Salin email.
 - v1.0 (2026-12-07): dokumen awal.

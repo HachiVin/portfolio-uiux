@@ -1,6 +1,6 @@
 # PRD.md — Portofolio UI/UX Kevin De Rafael
 
-> v1.2 · 2026-12-08 · Pemilik: Kevin De Rafael Rio Aryanto
+> v1.3 · 2026-12-08 · Pemilik: Kevin De Rafael Rio Aryanto
 > Situs portofolio desain web UI/UX untuk klien freelance (order masuk lewat rekan desainer grafis). Terpisah dari portofolio AI Engineer.
 
 ---
@@ -39,7 +39,7 @@ Mayoritas dibuka dari **HP** (link dari WhatsApp) → desain mobile-first.
 
 ## 5. Beranda (urutan section)
 
-1. **Hero 3D**: nama, peran, satu kalimat posisi, tombol "Lihat karya" + "Hubungi saya". Latar: kepingan token 3D (DESIGN.md §7).
+1. **Hero "Dek karya 3D"** (latar tinta): nama, peran, satu kalimat posisi, tombol "Lihat karya" + "Hubungi saya". Di sampingnya dek berisi 4 layar karya asli (Wastu Bali dan ARKANA) dalam ruang 3D CSS, tiap kartu link ke proyeknya (DESIGN.md §7).
 2. **Karya**: 2 kartu proyek besar (Wastu Bali, lalu ARKANA) dengan gambar, judul, label jenis proyek, satu kalimat hasil. Tanpa nomor urut di kartu.
 3. **Cara saya bekerja**: 4 langkah (Audit → Sistem → Bangun → Uji), masing-masing 1–2 kalimat, diambil dari proses nyata kedua proyek.
 4. **Tentang**: foto, paragraf singkat, alat yang dipakai.
@@ -87,15 +87,15 @@ Mayoritas dibuka dari **HP** (link dari WhatsApp) → desain mobile-first.
 | Aksesibilitas | Lighthouse Accessibility 100; semua konten dan navigasi jalan tanpa 3D; kontras sesuai DESIGN.md |
 | SEO | Lighthouse SEO 100; meta + Open Graph image per halaman (preview cantik saat link dibagikan di WhatsApp) |
 | Responsif | 360–1920 px tanpa scroll horizontal |
-| Gerak | `prefers-reduced-motion` dihormati: 3D diganti gambar diam, animasi scroll dimatikan |
+| Gerak | `prefers-reduced-motion` dihormati: dek hero diam, animasi masuk dan scroll dimatikan |
 | Biaya | Semua alat dan layanan gratis; tanpa metode pembayaran |
 
 ## 9. Teknologi
 
 - **Vite** (build statis) + JavaScript tanpa framework UI.
-- **Three.js** untuk hero 3D; **GSAP** (gratis, termasuk ScrollTrigger dan SplitText) untuk animasi.
+- **CSS 3D transforms** untuk dek hero (tanpa WebGL/Three.js); **GSAP** (gratis, termasuk ScrollTrigger, Flip, dan SplitText) untuk animasi.
 - **View Transitions API** untuk transisi antarhalaman (fallback: tanpa transisi).
-- Font: Panchang via CDN Fontshare; Familjen Grotesk dan Fragment Mono di-host sendiri (lisensi OFL).
+- Font: Anybody (variabel), Familjen Grotesk, dan Fragment Mono, semuanya di-host sendiri (lisensi OFL); tanpa CDN font.
 - Ikon: Lucide.
 - Repo publik `HachiVin/design-portfolio` → Vercel (Hobby), alamat `kevinderafael-design.vercel.app`.
 
@@ -115,6 +115,7 @@ Daftar jasa dan harga, blog, bahasa Inggris, form kontak, CMS, proyek Pasar Jong
 | Paragraf Tentang (disetujui Kevin) | Draf Claude → Kevin | ⏳ |
 
 ## 12. Changelog
+- v1.3 (2026-12-08): hero diganti ke konsep "Dek karya 3D" (CSS 3D + GSAP, tanpa Three.js); font display Anybody di-host sendiri menggantikan Panchang/Fontshare.
 - v1.2 (2026-12-08): kartu proyek tanpa nomor urut ("01 ·", "02 ·"); label jadi "Redesign tugas kampus · 2026" dan "Proyek konsep · 2026".
 - v1.1 (2026-12-07): kontak lewat email (bukan WhatsApp); link prototype ARKANA versi Indonesia; status aset diperbarui.
 - v1.0 (2026-12-07): dokumen awal.
