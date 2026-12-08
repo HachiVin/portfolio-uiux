@@ -1,6 +1,6 @@
 # PRD.md — Portofolio UI/UX Kevin De Rafael
 
-> v1.1 · 2026-12-07 · Pemilik: Kevin De Rafael Rio Aryanto
+> v1.2 · 2026-12-08 · Pemilik: Kevin De Rafael Rio Aryanto
 > Situs portofolio desain web UI/UX untuk klien freelance (order masuk lewat rekan desainer grafis). Terpisah dari portofolio AI Engineer.
 
 ---
@@ -40,7 +40,7 @@ Mayoritas dibuka dari **HP** (link dari WhatsApp) → desain mobile-first.
 ## 5. Beranda (urutan section)
 
 1. **Hero 3D**: nama, peran, satu kalimat posisi, tombol "Lihat karya" + "Hubungi saya". Latar: kepingan token 3D (DESIGN.md §7).
-2. **Karya**: 2 kartu proyek besar (01 Wastu Bali, 02 ARKANA) dengan gambar, judul, tag, satu kalimat hasil.
+2. **Karya**: 2 kartu proyek besar (Wastu Bali, lalu ARKANA) dengan gambar, judul, label jenis proyek, satu kalimat hasil. Tanpa nomor urut di kartu.
 3. **Cara saya bekerja**: 4 langkah (Audit → Sistem → Bangun → Uji), masing-masing 1–2 kalimat, diambil dari proses nyata kedua proyek.
 4. **Tentang**: foto, paragraf singkat, alat yang dipakai.
 5. **Kontak**: ajakan besar + tombol "Kirim email" dan "Salin email".
@@ -115,5 +115,6 @@ Daftar jasa dan harga, blog, bahasa Inggris, form kontak, CMS, proyek Pasar Jong
 | Paragraf Tentang (disetujui Kevin) | Draf Claude → Kevin | ⏳ |
 
 ## 12. Changelog
+- v1.2 (2026-12-08): kartu proyek tanpa nomor urut ("01 ·", "02 ·"); label jadi "Redesign tugas kampus · 2026" dan "Proyek konsep · 2026".
 - v1.1 (2026-12-07): kontak lewat email (bukan WhatsApp); link prototype ARKANA versi Indonesia; status aset diperbarui.
 - v1.0 (2026-12-07): dokumen awal.

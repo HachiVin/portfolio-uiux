@@ -111,7 +111,7 @@ Palet tiap proyek (Wastu Bali, ARKANA) tampil **hanya di dalam halaman proyeknya
 - **Magnetic hover** (desktop, pointer halus): tombol bergeser ≤ 6px mengikuti kursor; mati di reduced-motion.
 
 ### 5.3 Kartu proyek (beranda)
-- Panel 16:10 radius 20 berlatar `--kertas-redup`, berisi bingkai laptop ±85% lebar kartu. Di bawahnya teks kecil `01 · redesign tugas kampus · 2026`, judul H3, satu kalimat hasil, link "Lihat proyek →".
+- Panel 16:10 radius 20 berlatar `--kertas-redup`, berisi bingkai laptop ±85% lebar kartu. Di bawahnya teks kecil "Redesign tugas kampus · 2026" (tanpa nomor urut, huruf kapital di awal), judul H3, satu kalimat hasil, link "Lihat proyek →".
 - Desktop: **tilt 3D** ±6° mengikuti kursor + gambar `scale(1.03)`. Klik → transisi halaman (View Transitions: gambar kartu menjadi gambar hero halaman proyek).
 
 ### 5.4 Bingkai perangkat
@@ -212,6 +212,6 @@ Palet tiap proyek (Wastu Bali, ARKANA) tampil **hanya di dalam halaman proyeknya
 - Mockup perangkat bermerek (logo Apple, dsb.).
 
 ## 12. Changelog
-- v1.2 (2026-12-08): tipografi ditata ulang. Panchang 500 hanya untuk nama di hero, `clamp(48px, 7vw, 104px)`; semua H1/H2/judul Kontak pakai Familjen 500; skala ukuran ±1,25 sebagai token (`--step--1`…`--step-5`); teks kecil Familjen 14px abu menggantikan label mono; Fragment Mono hanya data di halaman proyek. Peran "Desainer UI/UX" di bawah nama. Hapus eyebrow dan label pojok section. Garis bantu tinggal tepi kiri/kanan (di tengah gutter). Token baru `--kertas-redup`; semua warna CSS wajib lewat token. Kartu proyek: laptop ±85%. §11 ditambah.
+- v1.2 (2026-12-08): tipografi ditata ulang. Panchang 500 hanya untuk nama di hero, `clamp(48px, 7vw, 104px)`; semua H1/H2/judul Kontak pakai Familjen 500; skala ukuran ±1,25 sebagai token (`--step--1`…`--step-5`); teks kecil Familjen 14px abu menggantikan label mono; Fragment Mono hanya data di halaman proyek. Peran "Desainer UI/UX" di bawah nama. Hapus eyebrow dan label pojok section. Garis bantu tinggal tepi kiri/kanan (di tengah gutter). Token baru `--kertas-redup`; semua warna CSS wajib lewat token. Kartu proyek: laptop ±85%, label tanpa nomor urut. §11 ditambah.
 - v1.1 (2026-12-07): kontak lewat email; FAB WhatsApp diganti blok kontak dengan tombol Kirim/Salin email.
 - v1.0 (2026-12-07): dokumen awal.
