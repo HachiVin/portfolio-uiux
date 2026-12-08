@@ -1,4 +1,4 @@
-/* tokens.css: token DESIGN.md v1.2 §2–4. Sumber kebenaran tetap DESIGN.md;
+/* tokens.css: token DESIGN.md v1.3 §2–4. Sumber kebenaran tetap DESIGN.md;
    ubah dokumennya dulu sebelum mengubah nilai di sini.
    Aturan: tidak ada nilai warna di CSS lain selain lewat token ini. */
 
@@ -6,7 +6,7 @@
   /* ── §2 Warna ─────────────────────────────── */
   --kertas:        #F2EFE8; /* latar utama */
   --kertas-redup:  #E4E0D7; /* panel di atas kertas (latar kartu proyek) */
-  --tinta:         #141414; /* teks utama, latar section gelap */
+  --tinta:         #141414; /* teks utama, latar section gelap (hero, kontak, footer) */
   --kobalt:        #2B3BF0; /* aksen tunggal: link, tombol utama, sorotan */
   --abu:           #5E5C57; /* teks sekunder, teks kecil/meta */
   --mentega:       #F2C94C; /* HANYA di latar tinta */
@@ -22,8 +22,8 @@
   --color-focus:      var(--kobalt);
 
   /* ── §3 Tipografi: keluarga ───────────────── */
-  /* Panchang HANYA untuk nama di hero. */
-  --font-display: 'Panchang', 'Panchang Fallback', 'Panchang Fallback Roboto', system-ui, sans-serif;
+  /* Anybody HANYA untuk nama di hero. */
+  --font-display: 'Anybody', 'Anybody Fallback', 'Anybody Fallback Roboto', system-ui, sans-serif;
   --font-body:    'Familjen Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   /* Fragment Mono HANYA untuk data di halaman proyek (hex, ukuran font). */
   --font-mono:    'Fragment Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
@@ -41,10 +41,13 @@
   --step-4:  2.75rem;   /* 44  H2 maks */
   --step-5:  3.5rem;    /* 56  H1 & judul Kontak maks */
 
-  /* Display: nama di hero (Panchang 500) */
-  --text-display:     clamp(3rem, 7vw, 6.5rem);     /* 48 → 104 */
-  --leading-display:  0.92;
-  --tracking-display: -0.02em;
+  /* Display: nama di hero (Anybody variabel) */
+  --text-display:     clamp(3.5rem, 11vw, 11rem);   /* 56 → 176 */
+  --leading-display:  0.86;
+  --tracking-display: -0.01em;
+  --display-wdth:       72;   /* akhir animasi masuk */
+  --display-wdth-start: 150;  /* awal animasi masuk */
+  --display-wght:       820;
 
   /* Peran di bawah nama (Familjen 500) */
   --text-role: clamp(1.25rem, 1.2083rem + 0.1852vw, 1.375rem); /* 20 → 22 */
@@ -111,6 +114,7 @@
 
   /* ── §4 Bentuk ────────────────────────────── */
   --radius-card: 20px;    /* gambar & kartu */
+  --radius-deck: 14px;    /* kartu dek hero */
   --radius-pill: 999px;   /* tombol */
   --shadow: none;         /* tanpa bayangan */
 
@@ -139,7 +143,7 @@
   }
 }
 
-/* Section gelap (Kontak, footer): fokus mentega, link mentega/kertas (DESIGN §2, §10) */
+/* Section gelap (Hero, Kontak, footer): fokus mentega, link mentega/kertas (DESIGN §2, §10) */
 .on-tinta {
   --color-bg:         var(--tinta);
   --color-text:       var(--kertas);

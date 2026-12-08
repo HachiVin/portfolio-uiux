@@ -1,4 +1,4 @@
-/* components.css: komponen DESIGN §5 + tata letak beranda. Belum ada 3D/GSAP. */
+/* components.css: komponen DESIGN §5 + tata letak beranda + hero "Dek karya 3D" (§7). */
 
 /* ── Garis bantu (§4), dekoratif ─────────── */
 .guides {
@@ -114,6 +114,18 @@ main, .site-footer { position: relative; z-index: 1; }
   background: var(--kertas);
   border-bottom-color: var(--garis);
 }
+/* Di atas hero tinta (beranda, sebelum lewat hero): teks kertas, tombol mentega (§2, §5.1). */
+body:has(.hero) .site-header:not(.is-scrolled) {
+  --color-focus: var(--mentega);
+  color: var(--kertas);
+}
+body:has(.hero) .site-header:not(.is-scrolled) :is(.nav__cta, .nav__cta-icon) {
+  background: var(--mentega);
+  color: var(--tinta);
+}
+body:has(.hero) .site-header:not(.is-scrolled) :is(.nav__cta, .nav__cta-icon):hover {
+  background: var(--kertas);
+}
 .nav {
   display: flex;
   align-items: center;
@@ -138,73 +150,146 @@ main, .site-footer { position: relative; z-index: 1; }
   .nav__cta-icon { display: none; }
 }
 
-/* ── Hero ──────────────────────────────────── */
-.hero { padding-block-start: var(--space-7); }
-.hero__role { margin-top: var(--space-5); }
+/* ── Hero "Dek karya 3D" (§7) ─────────────── */
+/* Latar tinta sampai ke belakang navbar (navbar transparan di atasnya). */
+.hero {
+  margin-top: calc(-1 * var(--nav-h) - 1px); /* + garis bawah navbar 1px */
+  padding-block: calc(var(--nav-h) + var(--space-7)) var(--space-9);
+  background: var(--tinta);
+  color: var(--kertas);
+  overflow-x: clip; /* nama selebar wdth 150 saat animasi masuk terpotong, tidak membuat scroll */
+}
+/* Nama = satu text node "Kevin De⏎Rafael". HP: `pre` → tepat 2 baris; mulai 768px: `nowrap`
+   meleburkan baris baru jadi spasi → 1 baris. Lebar huruf yang dianimasikan tidak pernah
+   memindah kata ke baris lain, dan titik awal teks tidak bergeser (tanpa layout shift). */
+.hero__title {
+  white-space: pre;
+  /* Menutup garis rambut di sambungan kontur font variabel (render Chrome/Windows). */
+  -webkit-text-stroke: 0.5px currentColor;
+}
+@media (min-width: 768px) {
+  .hero__title { white-space: nowrap; }
+}
+.hero__role { color: var(--mentega); }
+.hero__role + .t-lead { margin-top: var(--space-4); }
 .hero__body {
   display: grid;
-  gap: var(--space-7);
+  gap: var(--space-6);
   margin-top: var(--space-6);
 }
 @media (min-width: 1024px) {
-  .hero { padding-block-start: var(--space-8); }
+  .hero { padding-block: calc(var(--nav-h) + var(--space-8)) var(--space-9); }
   .hero__body {
     grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
     gap: var(--grid-gap);
     align-items: start;
+    margin-top: var(--space-7);
   }
-  .hero__copy { grid-column: 1 / span 5; padding-top: var(--space-3); }
-  .hero__stage { grid-column: 7 / span 6; }
+  .hero__copy  { grid-column: 1 / span 5; }
+  .hero__stage { grid-column: 6 / span 7; margin-top: calc(-1 * var(--space-7)); }
 }
 
-/* Poster sementara kanvas 3D: kepingan token datar (§7.1). */
-.hero__stage { container-type: inline-size; width: 100%; max-width: 560px; justify-self: end; }
+/* Dek: ruang 3D CSS. Posisi dasar tiap kartu (--i = 0 paling depan) dari variabel. */
+.hero__stage { width: 100%; max-width: 560px; justify-self: center; }
 @media (min-width: 1024px) {
   .hero__stage { max-width: none; }
 }
-.poster { position: relative; aspect-ratio: 4 / 3; }
-.tok { position: absolute; }
-.tok--card {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 1.6cqw;
-  padding: 3cqw;
-  background: var(--kertas);
-  border: 1px solid var(--tinta);
-  border-radius: 3cqw;
+.deck {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  perspective: 1800px;
+  perspective-origin: 50% 40%;
 }
-.tok--card i { display: block; height: 1.4cqw; border-radius: 1cqw; background: var(--abu); }
-.tok--card i:last-child { width: 60%; }
-.tok--pill { background: var(--kobalt); border-radius: var(--radius-pill); }
-.tok--pill-outline { background: transparent; border: 1px solid var(--tinta); }
-.tok--chip { background: var(--kobalt); border-radius: 1.6cqw; }
-.tok--swatch { aspect-ratio: 1; border-radius: 50%; background: var(--kobalt); }
-.tok--swatch-kertas { background: var(--kertas); border: 1px solid var(--tinta); }
-.tok--swatch-tinta { background: var(--tinta); }
-.tok--type {
-  display: grid;
-  place-items: center;
-  background: var(--kertas);
-  border: 1px solid var(--tinta);
-  border-radius: 2cqw;
-  font-weight: var(--weight-semibold);
-  font-size: 8cqw;
-  line-height: 1;
+.deck__rig {
+  --ry: -20deg;
+  --rx: 10deg;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--ry)) rotateX(var(--rx));
+  pointer-events: none; /* bidang rig sejajar kartu depan: jangan menangkap klik */
 }
-.tok--dark { display: grid; place-items: center; background: var(--tinta); border-radius: 3cqw; }
-.tok--dark b { width: 45%; aspect-ratio: 1; border-radius: 50%; background: var(--mentega); }
+.deck__card {
+  --z-step: -110px;
+  position: absolute;
+  left: 13%;
+  top: 30%;
+  width: 74%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-deck);
+  transform-style: preserve-3d;
+  transform: translate3d(var(--tx), var(--ty), calc(var(--i) * var(--z-step))) rotate(var(--rz));
+  transition: translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  text-decoration: none;
+  /* Urutan tumpuk 2D = urutan kedalaman 3D (kartu depan di atas), untuk hit-test & alat a11y. */
+  z-index: calc(4 - var(--i));
+  pointer-events: auto;
+}
+.deck__card:nth-child(1) { --tx: 0%;  --ty: 0%;   --rz: -2deg; --o: 1; }
+.deck__card:nth-child(2) { --tx: -10%; --ty: -14%; --rz: 3deg;  --o: 0.85; }
+.deck__card:nth-child(3) { --tx: 4%;   --ty: -28%; --rz: -5deg; --o: 0.7; }
+.deck__card:nth-child(4) { --tx: -14%; --ty: -42%; --rz: 6deg;  --o: 0.55; }
+/* HP / tablet: dek statis, miring lebih tipis supaya kartu belakang tidak keluar layar. */
+@media (max-width: 1023px) {
+  .deck__rig { --ry: -12deg; --rx: 8deg; }
+  /* Sebaran vertikal lebih lebar: tiap kartu belakang punya bidang sentuh ≥ 24px (WCAG 2.5.8). */
+  .deck { aspect-ratio: 16 / 14; }
+  .deck__card { top: 46%; }
+  .deck__card:nth-child(2) { --ty: -28%; }
+  .deck__card:nth-child(3) { --ty: -56%; }
+  .deck__card:nth-child(4) { --ty: -90%; }
+}
+.deck__face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--abu);
+  border-radius: inherit;
+  background: var(--tinta);
+  opacity: var(--o);
+  transition: opacity 0.35s ease;
+}
+.deck__face img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.deck__caption {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--tinta);
+  color: var(--kertas);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  opacity: 0;
+  translate: 0 6px;
+  transition: opacity 0.25s ease, translate 0.25s ease;
+}
+/* Hover / fokus: kartu maju 40px, tampil penuh, caption muncul (§7.2 fase 2). */
+.deck__card:focus-visible { translate: 0 0 40px; outline-color: var(--mentega); }
+.deck__card:focus-visible .deck__face { opacity: 1; }
+.deck__card:focus-visible .deck__caption { opacity: 1; translate: 0 0; }
+@media (hover: hover) and (pointer: fine) {
+  .deck__card:hover { translate: 0 0 40px; }
+  .deck__card:hover .deck__face { opacity: 1; }
+  .deck__card:hover .deck__caption { opacity: 1; translate: 0 0; }
+}
+.deck.is-entering .deck__face { transition: none; }
+.deck__note { margin-top: var(--space-5); text-align: center; }
+.deck__hint { display: none; }
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .deck__hint { display: inline; }
+}
 
-.tok-1  { left: 3%;  top: 6%;  width: 38cqw; height: 25cqw; rotate: -4deg; }
-.tok-2  { left: 50%; top: 4%;  width: 30cqw; height: 9cqw;  rotate: 6deg; }
-.tok-3  { left: 26%; top: 42%; width: 8cqw;  height: 8cqw;  rotate: 14deg; }
-.tok-4  { left: 80%; top: 22%; width: 14cqw; }
-.tok-5  { left: 47%; top: 30%; width: 20cqw; height: 20cqw; rotate: -8deg; }
-.tok-6  { left: 6%;  top: 58%; width: 22cqw; height: 22cqw; rotate: 6deg; }
-.tok-7  { left: 35%; top: 70%; width: 11cqw; }
-.tok-8  { left: 60%; top: 64%; width: 28cqw; height: 8cqw;  rotate: -4deg; }
-.tok-9  { left: 90%; top: 50%; width: 7cqw; }
-.tok-10 { left: 66%; top: 80%; width: 22cqw; height: 14cqw; rotate: 3deg; }
+/* Keadaan awal animasi masuk (kelas dipasang skrip di <head>, dilepas saat GSAP mulai).
+   Kartu depan tetap terlihat (gambar LCP), hanya mundur ke kedalaman. */
+.deck-pre .hero__title { --wdth: var(--display-wdth-start); }
+.deck-pre .deck__face { opacity: 0; transform: translateZ(-700px); }
+.deck-pre .deck__card:first-child .deck__face { opacity: 1; transform: translateZ(-420px); }
+@media (max-width: 1023px), (hover: none), (pointer: coarse) {
+  .deck-pre .deck__face { transform: translateY(32px); }
+  .deck-pre .deck__card:first-child .deck__face { transform: translateY(16px); }
+}
 
 /* ── Kartu proyek (§5.3) + bingkai laptop (§5.4) ── */
 .work-grid {

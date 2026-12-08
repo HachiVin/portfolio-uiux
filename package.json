@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/anybody": "^5.3.1",
     "@fontsource/familjen-grotesk": "^5.3.1",
     "@fontsource/fragment-mono": "^5.3.1",
     "gsap": "^3.15.1"

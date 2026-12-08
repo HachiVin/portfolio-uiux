@@ -95,7 +95,8 @@ Palet tiap proyek (Wastu Bali, ARKANA) tampil **hanya di dalam halaman proyeknya
 - Anybody **hanya** untuk nama di hero (`font-variation-settings: "wdth" 72, "wght" 820`). Tidak untuk judul section, judul proyek, angka, atau hiasan. Animasi masuk: `wdth` 150 → 72.
 - Fragment Mono **hanya** untuk data di halaman proyek. Tidak ada teks mono di beranda.
 - Teks kecil memakai huruf normal (tanpa kapital paksa atau huruf kecil paksa, tanpa tracking renggang).
-- Fallback metrik untuk Anybody (`size-adjust` diukur dari lebar nama pada wdth 72/wght 820 terhadap Arial dan Roboto) supaya nama tidak berganti baris saat font masuk (CLS).
+- Fallback metrik untuk Anybody: Arial Bold `size-adjust` 81,7%, Roboto Bold 88,2% (diukur dari lebar nama pada wdth 72/wght 820) supaya nama tidak berganti baris saat font masuk (CLS).
+- Nama ditulis sebagai satu text node "Kevin De⏎Rafael": HP `white-space: pre` (tepat 2 baris), mulai 768px `nowrap` (1 baris). Animasi lebar huruf tidak pernah memindah kata atau menggeser titik awal teks (CLS 0).
 - Tidak ada font dari CDN pihak ketiga; semua font di-host sendiri.
 - Paragraf maks **62ch**.
 
@@ -190,7 +191,7 @@ Palet tiap proyek (Wastu Bali, ARKANA) tampil **hanya di dalam halaman proyeknya
 | 2. Hidup | Desktop, pointer halus | Seluruh dek berputar ikut kursor: `rotateY` −20° ± 14°, `rotateX` 10° ± 8°, dihaluskan dengan lerp. Kartu yang di-hover/fokus maju `translateZ +40px` dan menampilkan caption nama proyek. |
 | 3. Menembus | Desktop, scroll (ScrollTrigger, hero di-pin ±150vh, scrub) | Kartu menyebar di sumbu Z melewati kamera; latar tinta → kertas; kartu Wastu Bali dan ARKANA mendarat ke posisi kartu proyek di section Karya (GSAP Flip), dua lainnya memudar. |
 
-- **HP / layar sentuh:** tanpa pin dan tanpa ikut kursor; dek statis miring + animasi masuk sederhana. Fase 3 tidak ada.
+- **HP / layar sentuh:** tanpa pin dan tanpa ikut kursor; dek statis miring (`rotateY −12°`, `rotateX 8°`) + animasi masuk sederhana (kartu naik + muncul berurutan, nama tetap `wdth` 150 → 72). Kartu belakang disebar lebih renggang ke atas supaya tiap kartu punya bidang sentuh ≥ 24px (WCAG 2.5.8). Fase 3 tidak ada.
 - **`prefers-reduced-motion: reduce`:** semua statis (dek miring diam, nama langsung wdth 72), konten langsung tampil.
 
 ### 7.3 Aturan performa

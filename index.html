@@ -17,6 +17,10 @@
   <meta property="og:image:height" content="900">
   <meta property="og:image:alt" content="Pratinjau landing page ARKANA dalam bingkai browser">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/anybody-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Keadaan awal animasi masuk dek (DESIGN §7.2 fase 1), dipasang sebelum render supaya tidak berkedip.
+       Tanpa JS / reduced-motion: tidak dipasang, dek langsung tampil. Pengaman: dilepas setelah 4 detik. -->
+  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('deck-pre');setTimeout(function(){d.classList.remove('deck-pre')},4000)}</script>
 <!-- @include head.html -->
 </head>
 <body>
@@ -24,34 +28,63 @@
   <div class="guides" aria-hidden="true"><div class="guides__frame"></div></div>
 
   <main id="konten" tabindex="-1">
-    <!-- 1. Hero -->
-    <section class="hero" aria-labelledby="hero-judul">
+    <!-- 1. Hero: "Dek karya 3D" (DESIGN §7) -->
+    <section class="hero on-tinta" aria-labelledby="hero-judul" data-hero>
       <div class="container hero__inner">
-        <h1 class="t-display hero__title" id="hero-judul">Kevin De Rafael</h1>
-        <p class="t-role hero__role">Desainer UI/UX</p>
+        <h1 class="t-display hero__title" id="hero-judul">Kevin De
+Rafael</h1>
         <div class="hero__body">
           <div class="hero__copy">
+            <p class="t-role hero__role">Desainer UI/UX</p>
             <p class="t-lead">Saya merancang website dari sistemnya — warna, huruf, komponen — lalu membangunnya sampai benar‑benar live.</p>
             <div class="actions">
-              <a class="btn btn--primary" href="#karya">Lihat karya<!-- @icon arrow-right --></a>
-              <a class="btn btn--secondary" href="#kontak">Hubungi saya</a>
+              <a class="btn btn--on-dark" href="#karya">Lihat karya<!-- @icon arrow-right --></a>
+              <a class="btn btn--outline-dark" href="#kontak">Hubungi saya</a>
             </div>
           </div>
 
-          <!-- Placeholder kanvas 3D (langkah 3 menggantinya). Poster datar dari CSS. -->
-          <div class="hero__stage" data-hero-stage aria-hidden="true">
-            <div class="poster">
-              <div class="tok tok--card tok-1"><i></i><i></i></div>
-              <div class="tok tok--pill tok-2"></div>
-              <div class="tok tok--chip tok-3"></div>
-              <div class="tok tok--swatch tok-4"></div>
-              <div class="tok tok--type tok-5">Aa</div>
-              <div class="tok tok--dark tok-6"><b></b></div>
-              <div class="tok tok--swatch tok--swatch-kertas tok-7"></div>
-              <div class="tok tok--pill tok--pill-outline tok-8"></div>
-              <div class="tok tok--swatch tok--swatch-tinta tok-9"></div>
-              <div class="tok tok--card tok--card-sm tok-10"><i></i><i></i></div>
+          <div class="hero__stage">
+            <div class="deck" data-deck>
+              <div class="deck__rig" data-deck-rig>
+              <a class="deck__card" href="/karya/wastu-bali/" style="--i: 0" data-deck-card>
+                <span class="deck__face">
+                  <picture>
+                    <source type="image/webp" srcset="/img/dek/dek-wastu-beranda-480.webp 480w, /img/dek/dek-wastu-beranda-640.webp 640w, /img/dek/dek-wastu-beranda-800.webp 800w, /img/dek/dek-wastu-beranda-1200.webp 1200w" sizes="(min-width: 1440px) 560px, (min-width: 1024px) 38vw, (min-width: 768px) 414px, calc(74vw - 30px)">
+                    <img src="/img/dek/dek-wastu-beranda-800.jpg" srcset="/img/dek/dek-wastu-beranda-480.jpg 480w, /img/dek/dek-wastu-beranda-640.jpg 640w, /img/dek/dek-wastu-beranda-800.jpg 800w, /img/dek/dek-wastu-beranda-1200.jpg 1200w" sizes="(min-width: 1440px) 560px, (min-width: 1024px) 38vw, (min-width: 768px) 414px, calc(74vw - 30px)" width="1200" height="750" loading="eager" fetchpriority="high" decoding="async" alt="Wastu Bali, beranda situs hotel: foto kamar berkelambu dengan judul Rumah Bali, dibangun dengan rasa.">
+                  </picture>
+                  <span class="deck__caption" aria-hidden="true">Wastu Bali · beranda</span>
+                </span>
+              </a>
+              <a class="deck__card" href="/karya/arkana/" style="--i: 1" data-deck-card>
+                <span class="deck__face">
+                  <picture>
+                    <source type="image/webp" srcset="/img/dek/dek-arkana-hero-480.webp 480w, /img/dek/dek-arkana-hero-640.webp 640w, /img/dek/dek-arkana-hero-800.webp 800w, /img/dek/dek-arkana-hero-1200.webp 1200w" sizes="(min-width: 1440px) 560px, (min-width: 1024px) 38vw, (min-width: 768px) 414px, calc(74vw - 30px)">
+                    <img src="/img/dek/dek-arkana-hero-800.jpg" srcset="/img/dek/dek-arkana-hero-480.jpg 480w, /img/dek/dek-arkana-hero-640.jpg 640w, /img/dek/dek-arkana-hero-800.jpg 800w, /img/dek/dek-arkana-hero-1200.jpg 1200w" sizes="(min-width: 1440px) 560px, (min-width: 1024px) 38vw, (min-width: 768px) 414px, calc(74vw - 30px)" width="1200" height="750" loading="lazy" decoding="async" alt="ARKANA, hero landing page manufaktur: foto mata bor dengan judul Presisi hingga mikron.">
+                  </picture>
+                  <span class="deck__caption" aria-hidden="true">ARKANA · hero</span>
+                </span>
+              </a>
+              <a class="deck__card" href="/karya/wastu-bali/" style="--i: 2" data-deck-card>
+                <span class="deck__face">
+                  <picture>
+                    <source type="image/webp" srcset="/img/dek/dek-wastu-suite-480.webp 480w, /img/dek/dek-wastu-suite-640.webp 640w, /img/dek/dek-wastu-suite-800.webp 800w, /img/dek/dek-wastu-suite-1200.webp 1200w" sizes="(min-width: 1440px) 560px, (min-width: 1024px) 38vw, (min-width: 768px) 414px, calc(74vw - 30px)">
+                    <img src="/img/dek/dek-wastu-suite-800.jpg" srcset="/img/dek/dek-wastu-suite-480.jpg 480w, /img/dek/dek-wastu-suite-640.jpg 640w, /img/dek/dek-wastu-suite-800.jpg 800w, /img/dek/dek-wastu-suite-1200.jpg 1200w" sizes="(min-width: 1440px) 560px, (min-width: 1024px) 38vw, (min-width: 768px) 414px, calc(74vw - 30px)" width="1200" height="750" loading="lazy" decoding="async" alt="Wastu Bali, halaman Suite Room: foto kamar tidur dan kamar mandi dengan harga Rp 1.600.000 per malam.">
+                  </picture>
+                  <span class="deck__caption" aria-hidden="true">Wastu Bali · Suite</span>
+                </span>
+              </a>
+              <a class="deck__card" href="/karya/arkana/" style="--i: 3" data-deck-card>
+                <span class="deck__face">
+                  <picture>
+                    <source type="image/webp" srcset="/img/dek/dek-arkana-katalog-480.webp 480w, /img/dek/dek-arkana-katalog-640.webp 640w, /img/dek/dek-arkana-katalog-800.webp 800w, /img/dek/dek-arkana-katalog-1200.webp 1200w" sizes="(min-width: 1440px) 560px, (min-width: 1024px) 38vw, (min-width: 768px) 414px, calc(74vw - 30px)">
+                    <img src="/img/dek/dek-arkana-katalog-800.jpg" srcset="/img/dek/dek-arkana-katalog-480.jpg 480w, /img/dek/dek-arkana-katalog-640.jpg 640w, /img/dek/dek-arkana-katalog-800.jpg 800w, /img/dek/dek-arkana-katalog-1200.jpg 1200w" sizes="(min-width: 1440px) 560px, (min-width: 1024px) 38vw, (min-width: 768px) 414px, calc(74vw - 30px)" width="1200" height="750" loading="lazy" decoding="async" alt="ARKANA, katalog produk: judul Enam lini produk, satu standar toleransi, dengan filter dan kartu produk.">
+                  </picture>
+                  <span class="deck__caption" aria-hidden="true">ARKANA · katalog</span>
+                </span>
+              </a>
+              </div>
             </div>
+            <p class="t-small deck__note">4 layar dari 2 proyek<span class="deck__hint"> · gerakkan kursor</span></p>
           </div>
         </div>
       </div>

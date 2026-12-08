@@ -1,23 +1,34 @@
-/* Font yang di-host sendiri (OFL-1.1, lihat /licenses). Subset latin saja: konten berbahasa Indonesia.
-   Panchang TIDAK di sini: dimuat dari CDN Fontshare lewat <link> di <head> (DESIGN.md §3). */
+/* Font yang di-host sendiri (OFL-1.1, lihat /licenses). Subset latin saja: konten berbahasa Indonesia. */
 @import '@fontsource/familjen-grotesk/latin-400.css';
 @import '@fontsource/familjen-grotesk/latin-500.css';
 @import '@fontsource/familjen-grotesk/latin-600.css';
 @import '@fontsource/fragment-mono/latin-400.css';
 
-/* Cadangan Panchang 500 selama font CDN belum termuat: font sistem diperlebar supaya
-   jumlah baris nama di hero tidak berubah saat Panchang masuk (mencegah layout shift).
-   Rasio = lebar "Kevin De Rafael" Panchang 500 / font cadangan (diukur di Chrome).
-   Arial: Windows/macOS. Roboto: Android (Arial tidak ada di sana). */
+/* Anybody variabel (wdth 50–150, wght 100–900), HANYA untuk nama di hero (DESIGN §3).
+   File di /public/fonts supaya bisa di-preload di beranda saja; sumber: @fontsource-variable/anybody. */
 @font-face {
-  font-family: 'Panchang Fallback';
-  src: local('Arial'), local('ArialMT');
-  font-weight: 500;
-  size-adjust: 154%;
+  font-family: 'Anybody';
+  src: url('/fonts/anybody-latin-wdth.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Cadangan selama Anybody belum termuat: font sistem tebal disesuaikan lebarnya supaya
+   baris nama tidak berubah saat Anybody masuk (CLS). Rasio = lebar "Kevin De Rafael"
+   Anybody wdth 72 · wght 820 / font cadangan (diukur di Chrome).
+   Arial: Windows/macOS. Roboto: Android. */
+@font-face {
+  font-family: 'Anybody Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 820;
+  size-adjust: 81.7%;
 }
 @font-face {
-  font-family: 'Panchang Fallback Roboto';
-  src: local('Roboto'), local('Roboto-Regular');
-  font-weight: 500;
-  size-adjust: 166%;
+  font-family: 'Anybody Fallback Roboto';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 820;
+  size-adjust: 88.2%;
 }

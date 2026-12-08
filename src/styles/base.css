@@ -35,13 +35,15 @@ a { color: inherit; }
 
 main:focus { outline: none; }
 
-/* ── Tipografi (DESIGN §3 v1.2) ───────────── */
+/* ── Tipografi (DESIGN §3 v1.3) ───────────── */
 .t-display, .t-h1, .t-h2, .contact__title { text-wrap: balance; }
 
-/* Panchang: hanya nama di hero */
+/* Anybody: hanya nama di hero. --wdth dianimasikan JS (150 → 72) saat masuk. */
 .t-display {
+  --wdth: var(--display-wdth);
   font-family: var(--font-display);
-  font-weight: var(--weight-medium);
+  font-weight: var(--display-wght);
+  font-variation-settings: "wdth" var(--wdth), "wght" var(--display-wght);
   font-size: var(--text-display);
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-display);
