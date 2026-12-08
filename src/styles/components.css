@@ -1,0 +1,396 @@
+/* components.css: komponen DESIGN §5 + tata letak beranda. Belum ada 3D/GSAP. */
+
+/* ── Garis bantu (§4), dekoratif ─────────── */
+.guides {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+/* Dua garis di tengah gutter kiri & kanan: di luar kolom konten, jadi tidak menimpa teks. */
+.guides__frame {
+  position: relative;
+  height: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: calc(var(--gutter) / 2);
+}
+.guides__frame::before {
+  content: "";
+  display: block;
+  height: 100%;
+  border-inline: 1px solid var(--garis);
+}
+@media (min-width: 1024px) {
+  .guides { display: block; }
+}
+main, .site-footer { position: relative; z-index: 1; }
+
+
+/* ── Link ──────────────────────────────────── */
+.link {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s ease;
+}
+.link:hover { background-size: 100% 1px; }
+
+.link--underline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.link--underline:hover { text-decoration-thickness: 2px; }
+.on-tinta .link--underline { color: var(--kertas); }
+
+.icon { width: 20px; height: 20px; flex: none; }
+.link--underline .icon { width: 16px; height: 16px; }
+
+/* ── Tombol (§5.2) ─────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: var(--button-height);
+  padding-inline: var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-button);
+  line-height: var(--leading-button);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.btn--sm { height: var(--button-height-sm); padding-inline: 18px; }
+
+.btn--primary { background: var(--kobalt); color: var(--kertas); }
+.btn--primary:hover { background: var(--tinta); }
+
+.btn--secondary { background: transparent; color: var(--tinta); border-color: var(--tinta); }
+.btn--secondary:hover { background: var(--tinta); color: var(--kertas); }
+
+.btn--on-dark { background: var(--mentega); color: var(--tinta); }
+.btn--on-dark:hover { background: var(--kertas); }
+
+.btn--outline-dark { background: transparent; color: var(--kertas); border-color: var(--kertas); }
+.btn--outline-dark:hover { background: var(--kertas); color: var(--tinta); }
+
+.btn-icon {
+  display: inline-grid;
+  place-items: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border-radius: 50%;
+  text-decoration: none;
+}
+.btn-icon--primary { background: var(--kobalt); color: var(--kertas); }
+.btn-icon--primary:hover { background: var(--tinta); }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* ── Navbar (§5.1) ─────────────────────────── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.site-header.is-scrolled {
+  background: var(--kertas);
+  border-bottom-color: var(--garis);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: var(--nav-h);
+}
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  margin-right: auto;
+  font-weight: var(--weight-semibold);
+  font-size: 1.0625rem;
+  text-decoration: none;
+}
+.nav__links { display: none; gap: var(--space-6); }
+.nav__links a { display: inline-flex; align-items: center; min-height: var(--touch-min); }
+.nav__cta { display: none; }
+@media (min-width: 768px) {
+  .nav__links { display: flex; }
+  .nav__cta { display: inline-flex; }
+  .nav__cta-icon { display: none; }
+}
+
+/* ── Hero ──────────────────────────────────── */
+.hero { padding-block-start: var(--space-7); }
+.hero__role { margin-top: var(--space-5); }
+.hero__body {
+  display: grid;
+  gap: var(--space-7);
+  margin-top: var(--space-6);
+}
+@media (min-width: 1024px) {
+  .hero { padding-block-start: var(--space-8); }
+  .hero__body {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    gap: var(--grid-gap);
+    align-items: start;
+  }
+  .hero__copy { grid-column: 1 / span 5; padding-top: var(--space-3); }
+  .hero__stage { grid-column: 7 / span 6; }
+}
+
+/* Poster sementara kanvas 3D: kepingan token datar (§7.1). */
+.hero__stage { container-type: inline-size; width: 100%; max-width: 560px; justify-self: end; }
+@media (min-width: 1024px) {
+  .hero__stage { max-width: none; }
+}
+.poster { position: relative; aspect-ratio: 4 / 3; }
+.tok { position: absolute; }
+.tok--card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.6cqw;
+  padding: 3cqw;
+  background: var(--kertas);
+  border: 1px solid var(--tinta);
+  border-radius: 3cqw;
+}
+.tok--card i { display: block; height: 1.4cqw; border-radius: 1cqw; background: var(--abu); }
+.tok--card i:last-child { width: 60%; }
+.tok--pill { background: var(--kobalt); border-radius: var(--radius-pill); }
+.tok--pill-outline { background: transparent; border: 1px solid var(--tinta); }
+.tok--chip { background: var(--kobalt); border-radius: 1.6cqw; }
+.tok--swatch { aspect-ratio: 1; border-radius: 50%; background: var(--kobalt); }
+.tok--swatch-kertas { background: var(--kertas); border: 1px solid var(--tinta); }
+.tok--swatch-tinta { background: var(--tinta); }
+.tok--type {
+  display: grid;
+  place-items: center;
+  background: var(--kertas);
+  border: 1px solid var(--tinta);
+  border-radius: 2cqw;
+  font-weight: var(--weight-semibold);
+  font-size: 8cqw;
+  line-height: 1;
+}
+.tok--dark { display: grid; place-items: center; background: var(--tinta); border-radius: 3cqw; }
+.tok--dark b { width: 45%; aspect-ratio: 1; border-radius: 50%; background: var(--mentega); }
+
+.tok-1  { left: 3%;  top: 6%;  width: 38cqw; height: 25cqw; rotate: -4deg; }
+.tok-2  { left: 50%; top: 4%;  width: 30cqw; height: 9cqw;  rotate: 6deg; }
+.tok-3  { left: 26%; top: 42%; width: 8cqw;  height: 8cqw;  rotate: 14deg; }
+.tok-4  { left: 80%; top: 22%; width: 14cqw; }
+.tok-5  { left: 47%; top: 30%; width: 20cqw; height: 20cqw; rotate: -8deg; }
+.tok-6  { left: 6%;  top: 58%; width: 22cqw; height: 22cqw; rotate: 6deg; }
+.tok-7  { left: 35%; top: 70%; width: 11cqw; }
+.tok-8  { left: 60%; top: 64%; width: 28cqw; height: 8cqw;  rotate: -4deg; }
+.tok-9  { left: 90%; top: 50%; width: 7cqw; }
+.tok-10 { left: 66%; top: 80%; width: 22cqw; height: 14cqw; rotate: 3deg; }
+
+/* ── Kartu proyek (§5.3) + bingkai laptop (§5.4) ── */
+.work-grid {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-7);
+}
+@media (min-width: 768px) {
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); }
+}
+@media (min-width: 1024px) {
+  .work-grid > :nth-child(2) { margin-top: var(--space-9); }
+}
+
+.project-card { position: relative; display: flex; flex-direction: column; gap: var(--space-3); }
+.project-card__media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--kertas-redup);
+  overflow: hidden;
+}
+.project-card__link { text-decoration: none; }
+.project-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+.project-card__link:focus-visible { outline: none; }
+.project-card__link:focus-visible::after {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+.project-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  color: var(--kobalt);
+  font-weight: var(--weight-medium);
+}
+.project-card:hover .project-card__more { text-decoration: underline; text-underline-offset: 0.22em; }
+
+.laptop { width: 85%; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.laptop__screen {
+  width: 84%;
+  margin-inline: auto;
+  padding: 2.4% 2.4% 3%;
+  background: var(--tinta);
+  border-radius: 10px 10px 0 0;
+}
+.laptop__screen img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 2px; }
+.laptop__base { width: 100%; height: auto; aspect-ratio: 1000 / 36; fill: var(--tinta); }
+.laptop__notch { fill: var(--abu); }
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover .laptop { transform: scale(1.03); }
+}
+
+/* ── Langkah proses (§5.8, tanpa animasi) ─── */
+.steps {
+  display: grid;
+  gap: var(--space-7);
+  margin-top: var(--space-7);
+}
+@media (min-width: 768px) {
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7) var(--grid-gap); }
+}
+@media (min-width: 1024px) {
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.step { display: flex; flex-direction: column; gap: var(--space-3); }
+.step__rail { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); }
+.step__line { flex: 1; height: 1px; background: var(--abu); }
+
+/* ── Tentang ───────────────────────────────── */
+.about {
+  display: grid;
+  gap: var(--space-7);
+  margin-top: var(--space-7);
+}
+.about__photo { max-width: 360px; }
+@media (min-width: 1024px) {
+  .about {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    gap: var(--grid-gap);
+    align-items: start;
+  }
+  .about__photo { grid-column: 1 / span 4; max-width: none; }
+  .about__text { grid-column: 6 / span 7; }
+}
+.about__tools-title { margin-top: var(--space-7); }
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.tools li {
+  padding: 6px 12px;
+  border: 1px solid var(--garis);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+/* Duotone tinta–kertas (§9): hitam → tinta, putih → kertas. Hover desktop → warna asli. */
+/* Foto sudah dipotong (latar transparan), jadi kotaknya tak terlihat: tanpa radius,
+   supaya tepi sudut yang di-antialias tidak memunculkan garis tinta tipis. */
+.duotone {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--kertas);
+}
+.duotone__img { filter: grayscale(1) contrast(1.05); mix-blend-mode: multiply; }
+.duotone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--tinta);
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+.duotone__color {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.duotone__color img { width: 100%; height: 100%; object-fit: cover; }
+@media (hover: hover) and (pointer: fine) {
+  .duotone:hover .duotone__color { opacity: 1; }
+}
+
+/* ── Kontak (§5.10) ────────────────────────── */
+.contact {
+  margin-top: var(--section-gap);
+  padding-block: var(--space-9) var(--section-gap);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.contact__title {
+  max-width: 18ch;
+  font-weight: var(--weight-medium);
+  font-size: var(--text-contact);
+  line-height: 1.08;
+  letter-spacing: var(--tracking-h2);
+}
+.contact__email {
+  max-width: none;
+  margin-top: var(--space-7);
+  font-weight: var(--weight-medium);
+  font-size: clamp(var(--step-1), 1.0625rem + 1.1vw, var(--step-3));
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.contact__status { min-height: 1.45em; margin-top: var(--space-3); color: var(--mentega); }
+
+.copy-btn__icons { position: relative; width: 20px; height: 20px; }
+.copy-btn__icons .icon { position: absolute; inset: 0; transition: opacity 0.2s ease, transform 0.2s ease; }
+.copy-btn__icons .icon--check { opacity: 0; transform: scale(0.6); }
+.copy-btn.is-copied .icon--mail { opacity: 0; transform: scale(0.6); }
+.copy-btn.is-copied .icon--check { opacity: 1; transform: none; }
+
+/* ── Footer (§5.11) ────────────────────────── */
+.site-footer {
+  padding-block: var(--space-8) var(--space-7);
+  background: var(--color-bg);
+  color: var(--color-text);
+  border-top: 1px solid var(--abu);
+}
+.site-footer__inner { display: grid; gap: var(--space-6); }
+.site-footer__name { font-weight: var(--weight-semibold); font-size: var(--text-h3); line-height: var(--leading-h3); }
+.site-footer__line { margin-top: var(--space-2); color: var(--color-text-muted); }
+.site-footer__credit { max-width: none; line-height: 1.9; }
+@media (min-width: 768px) {
+  .site-footer__inner { grid-template-columns: 1fr auto; align-items: start; }
+  .site-footer__credit, .site-footer__copy { grid-column: 1 / -1; }
+}
+
+/* ── Halaman sederhana (karya/*, 404) ─────── */
+.page-head { padding-block: var(--space-9) var(--section-gap); }
+.page-head .t-small { margin-top: var(--space-4); }

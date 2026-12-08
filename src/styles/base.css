@@ -1,17 +1,106 @@
-/* Dasar minimal: belum ada tampilan halaman. */
+/* base.css: reset, tipografi (DESIGN §3), kontainer & grid (§4), fokus (§10). */
+
+:root {
+  --nav-h: 64px;
+}
+@media (min-width: 768px) {
+  :root { --nav-h: 72px; }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-h) + var(--space-4));
+}
 
 body {
   margin: 0;
+  position: relative;
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--text-body);
   line-height: var(--leading-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg, picture { display: block; max-width: 100%; }
+img { height: auto; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+
+main:focus { outline: none; }
+
+/* ── Tipografi (DESIGN §3 v1.2) ───────────── */
+.t-display, .t-h1, .t-h2, .contact__title { text-wrap: balance; }
+
+/* Panchang: hanya nama di hero */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+.t-role {
+  font-weight: var(--weight-medium);
+  font-size: var(--text-role);
+  line-height: 1.3;
+}
+.t-h1 {
+  font-weight: var(--weight-medium);
+  font-size: var(--text-h1);
+  line-height: var(--leading-h1);
+  letter-spacing: var(--tracking-h1);
+}
+.t-h2 {
+  font-weight: var(--weight-medium);
+  font-size: var(--text-h2);
+  line-height: var(--leading-h2);
+  letter-spacing: var(--tracking-h2);
+}
+.t-h3 {
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-h3);
+  line-height: var(--leading-h3);
+  letter-spacing: var(--tracking-h3);
+}
+.t-lead {
+  font-size: var(--text-lead);
+  line-height: var(--leading-lead);
+  max-width: var(--measure);
+}
+/* Teks kecil & meta: label kartu, caption, footer kecil */
+.t-small {
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: var(--color-text-muted);
+}
+/* Data mono: HANYA di halaman proyek (hex, ukuran font) */
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  line-height: var(--leading-mono);
+}
+p { max-width: var(--measure); }
+
+/* ── Tata letak ────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block-start: var(--section-gap);
+}
+
+/* ── Fokus & aksesibilitas ─────────────────── */
 :focus-visible {
   outline: var(--focus-width) solid var(--color-focus);
   outline-offset: var(--focus-offset);
@@ -19,7 +108,36 @@ body {
 
 .skip-link {
   position: absolute;
-  left: var(--space-4);
-  top: -100px;
+  z-index: 100;
+  left: var(--gutter);
+  top: var(--space-3);
+  transform: translateY(-200%);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding-inline: var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--kobalt);
+  color: var(--kertas);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
 }
-.skip-link:focus { top: var(--space-4); }
+.skip-link:focus-visible { transform: none; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

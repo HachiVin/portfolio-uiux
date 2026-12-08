@@ -4,14 +4,173 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kevin De Rafael · Desainer UI/UX</title>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=panchang@500,700&display=swap">
-  <script type="module" src="/src/main.js"></script>
+  <meta name="description" content="Portofolio Kevin De Rafael, desainer UI/UX yang merancang website dari sistemnya (warna, huruf, komponen) lalu membangunnya sampai live.">
+  <link rel="canonical" href="https://kevinderafael-design.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Kevin De Rafael">
+  <meta property="og:title" content="Kevin De Rafael · Desainer UI/UX">
+  <meta property="og:description" content="Merancang website dari sistemnya (warna, huruf, komponen) lalu membangunnya sampai live.">
+  <meta property="og:url" content="https://kevinderafael-design.vercel.app/">
+  <meta property="og:image" content="https://kevinderafael-design.vercel.app/img/arkana/arkana-cover-1600.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Pratinjau landing page ARKANA dalam bingkai browser">
+  <meta name="twitter:card" content="summary_large_image">
+<!-- @include head.html -->
 </head>
 <body>
-  <a class="skip-link" href="#konten">Lompat ke konten</a>
-  <main id="konten">
-    <h1>Kevin De Rafael</h1>
+<!-- @include nav.html -->
+  <div class="guides" aria-hidden="true"><div class="guides__frame"></div></div>
+
+  <main id="konten" tabindex="-1">
+    <!-- 1. Hero -->
+    <section class="hero" aria-labelledby="hero-judul">
+      <div class="container hero__inner">
+        <h1 class="t-display hero__title" id="hero-judul">Kevin De Rafael</h1>
+        <p class="t-role hero__role">Desainer UI/UX</p>
+        <div class="hero__body">
+          <div class="hero__copy">
+            <p class="t-lead">Saya merancang website dari sistemnya — warna, huruf, komponen — lalu membangunnya sampai benar-benar live.</p>
+            <div class="actions">
+              <a class="btn btn--primary" href="#karya">Lihat karya<!-- @icon arrow-right --></a>
+              <a class="btn btn--secondary" href="#kontak">Hubungi saya</a>
+            </div>
+          </div>
+
+          <!-- Placeholder kanvas 3D (langkah 3 menggantinya). Poster datar dari CSS. -->
+          <div class="hero__stage" data-hero-stage aria-hidden="true">
+            <div class="poster">
+              <div class="tok tok--card tok-1"><i></i><i></i></div>
+              <div class="tok tok--pill tok-2"></div>
+              <div class="tok tok--chip tok-3"></div>
+              <div class="tok tok--swatch tok-4"></div>
+              <div class="tok tok--type tok-5">Aa</div>
+              <div class="tok tok--dark tok-6"><b></b></div>
+              <div class="tok tok--swatch tok--swatch-kertas tok-7"></div>
+              <div class="tok tok--pill tok--pill-outline tok-8"></div>
+              <div class="tok tok--swatch tok--swatch-tinta tok-9"></div>
+              <div class="tok tok--card tok--card-sm tok-10"><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Karya -->
+    <section class="section" id="karya" aria-labelledby="karya-judul">
+      <div class="container">
+        <h2 class="t-h2" id="karya-judul">Karya pilihan</h2>
+
+        <div class="work-grid">
+          <article class="project-card">
+            <div class="project-card__media">
+              <div class="laptop">
+                <div class="laptop__screen">
+                  <picture>
+                    <source type="image/webp" srcset="/img/wastu-bali/wastu-bali-desktop-hero-640.webp 640w, /img/wastu-bali/wastu-bali-desktop-hero-1024.webp 1024w, /img/wastu-bali/wastu-bali-desktop-hero-1600.webp 1600w, /img/wastu-bali/wastu-bali-desktop-hero-2400.webp 2400w" sizes="(min-width: 1440px) 430px, (min-width: 768px) 31vw, 62vw">
+                    <img src="/img/wastu-bali/wastu-bali-desktop-hero-1024.jpg" srcset="/img/wastu-bali/wastu-bali-desktop-hero-640.jpg 640w, /img/wastu-bali/wastu-bali-desktop-hero-1024.jpg 1024w, /img/wastu-bali/wastu-bali-desktop-hero-1600.jpg 1600w, /img/wastu-bali/wastu-bali-desktop-hero-2400.jpg 2400w" sizes="(min-width: 1440px) 430px, (min-width: 768px) 31vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Beranda situs Wastu Bali di layar laptop: foto kamar berkelambu dengan judul Rumah Bali, dibangun dengan rasa.">
+                  </picture>
+                </div>
+                <svg class="laptop__base" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0h1000v14c0 12-10 22-24 22H24C10 36 0 26 0 14z"/><rect class="laptop__notch" x="430" y="0" width="140" height="8" rx="4"/></svg>
+              </div>
+            </div>
+            <p class="t-small project-card__meta">01 · redesign tugas kampus · 2026</p>
+            <h3 class="t-h3 project-card__title"><a class="project-card__link" href="/karya/wastu-bali/">Wastu Bali</a></h3>
+            <p class="project-card__text">Dari tugas kampus 49 MB menjadi situs hotel 3,75 MB dengan skor aksesibilitas 100.</p>
+            <span class="project-card__more" aria-hidden="true">Lihat proyek<!-- @icon arrow-right --></span>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__media">
+              <div class="laptop">
+                <div class="laptop__screen">
+                  <picture>
+                    <source type="image/webp" srcset="/img/arkana/arkana-hero-640.webp 640w, /img/arkana/arkana-hero-1024.webp 1024w, /img/arkana/arkana-hero-1440.webp 1440w" sizes="(min-width: 1440px) 430px, (min-width: 768px) 31vw, 62vw">
+                    <img src="/img/arkana/arkana-hero-1024.jpg" srcset="/img/arkana/arkana-hero-640.jpg 640w, /img/arkana/arkana-hero-1024.jpg 1024w, /img/arkana/arkana-hero-1440.jpg 1440w" sizes="(min-width: 1440px) 430px, (min-width: 768px) 31vw, 62vw" width="1440" height="900" loading="lazy" decoding="async" alt="Hero landing page ARKANA di layar laptop: foto mata bor CNC dan judul Presisi hingga mikron.">
+                  </picture>
+                </div>
+                <svg class="laptop__base" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0h1000v14c0 12-10 22-24 22H24C10 36 0 26 0 14z"/><rect class="laptop__notch" x="430" y="0" width="140" height="8" rx="4"/></svg>
+              </div>
+            </div>
+            <p class="t-small project-card__meta">02 · proyek konsep · 2026</p>
+            <h3 class="t-h3 project-card__title"><a class="project-card__link" href="/karya/arkana/">ARKANA</a></h3>
+            <p class="project-card__text">Landing page manufaktur B2B dengan design system 22 komponen dan 150 varian, dirancang di Figma.</p>
+            <span class="project-card__more" aria-hidden="true">Lihat proyek<!-- @icon arrow-right --></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Cara saya bekerja -->
+    <section class="section" id="proses" aria-labelledby="proses-judul">
+      <div class="container">
+        <h2 class="t-h2" id="proses-judul">Cara saya bekerja</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step__rail" aria-hidden="true"><span class="t-small">01</span><span class="step__line"></span></div>
+            <h3 class="t-h3">Audit</h3>
+            <p>Saya mulai dari kondisi sekarang: apa yang lambat, rusak, atau membingungkan bagi pengunjung.</p>
+          </li>
+          <li class="step">
+            <div class="step__rail" aria-hidden="true"><span class="t-small">02</span><span class="step__line"></span></div>
+            <h3 class="t-h3">Sistem</h3>
+            <p>Warna, huruf, dan komponen ditulis jadi aturan dulu, supaya setiap halaman konsisten.</p>
+          </li>
+          <li class="step">
+            <div class="step__rail" aria-hidden="true"><span class="t-small">03</span><span class="step__line"></span></div>
+            <h3 class="t-h3">Bangun</h3>
+            <p>Desain dikerjakan per halaman dan dicek di layar desktop maupun HP.</p>
+          </li>
+          <li class="step">
+            <div class="step__rail" aria-hidden="true"><span class="t-small">04</span><span class="step__line"></span></div>
+            <h3 class="t-h3">Uji</h3>
+            <p>Kecepatan, aksesibilitas, dan keterbacaan diukur dengan angka, bukan dikira-kira.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Tentang -->
+    <section class="section" id="tentang" aria-labelledby="tentang-judul">
+      <div class="container">
+        <h2 class="t-h2" id="tentang-judul">Tentang saya</h2>
+        <div class="about">
+          <figure class="about__photo duotone">
+            <picture>
+              <source type="image/webp" srcset="/img/profil/profil-depan-480.webp 480w, /img/profil/profil-depan-853.webp 853w" sizes="(min-width: 1024px) 440px, min(calc(100vw - 40px), 360px)">
+              <img class="duotone__img" src="/img/profil/profil-depan-480.png" srcset="/img/profil/profil-depan-480.png 480w, /img/profil/profil-depan-853.png 853w" sizes="(min-width: 1024px) 440px, min(calc(100vw - 40px), 360px)" width="853" height="1280" loading="lazy" decoding="async" alt="Foto Kevin De Rafael, berkacamata, mengenakan kemeja putih, dasi kupu-kupu, dan rompi hitam.">
+            </picture>
+            <picture class="duotone__color" aria-hidden="true">
+              <source type="image/webp" srcset="/img/profil/profil-depan-480.webp 480w, /img/profil/profil-depan-853.webp 853w" sizes="(min-width: 1024px) 440px, min(calc(100vw - 40px), 360px)">
+              <img src="/img/profil/profil-depan-480.png" srcset="/img/profil/profil-depan-480.png 480w, /img/profil/profil-depan-853.png 853w" sizes="(min-width: 1024px) 440px, min(calc(100vw - 40px), 360px)" width="853" height="1280" loading="lazy" decoding="async" alt="">
+            </picture>
+          </figure>
+          <div class="about__text">
+            <p class="t-lead">Saya Kevin De Rafael Rio Aryanto, lulusan Teknik Informatika Universitas Duta Bangsa Surakarta. Selama kuliah saya mengerjakan desain visual untuk organisasi kampus, dan sekarang fokus pada desain web UI/UX. Latar belakang teknik membuat saya terbiasa merancang tampilan yang bukan hanya bagus di Figma, tapi juga bisa dibangun dan dipakai.</p>
+            <h3 class="t-small about__tools-title">Alat yang saya pakai</h3>
+            <ul class="tools">
+              <li>Figma</li><li>FigCraft</li><li>Claude</li><li>Claude Code</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li><li>Vercel</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Kontak -->
+    <section class="contact on-tinta" id="kontak" aria-labelledby="kontak-judul">
+      <div class="container">
+        <h2 class="contact__title" id="kontak-judul">Punya website yang perlu dirapikan atau dibuat dari awal?</h2>
+        <p class="contact__email" id="alamat-email">kevinaryanto6103@gmail.com</p>
+        <div class="actions">
+          <a class="btn btn--on-dark" href="mailto:kevinaryanto6103@gmail.com?subject=Diskusi%20desain%20website">Kirim email<!-- @icon arrow-up-right --></a>
+          <button class="btn btn--outline-dark copy-btn" type="button" data-copy-email="kevinaryanto6103@gmail.com" data-status="status-salin"><span class="copy-btn__icons"><!-- @icon mail --><!-- @icon check --></span><span>Salin email</span></button>
+        </div>
+        <p class="t-small contact__status" id="status-salin" role="status" aria-live="polite"></p>
+      </div>
+    </section>
   </main>
+
+<!-- @include footer.html -->
 </body>
 </html>

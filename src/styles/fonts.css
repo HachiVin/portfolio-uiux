@@ -4,3 +4,20 @@
 @import '@fontsource/familjen-grotesk/latin-500.css';
 @import '@fontsource/familjen-grotesk/latin-600.css';
 @import '@fontsource/fragment-mono/latin-400.css';
+
+/* Cadangan Panchang 500 selama font CDN belum termuat: font sistem diperlebar supaya
+   jumlah baris nama di hero tidak berubah saat Panchang masuk (mencegah layout shift).
+   Rasio = lebar "Kevin De Rafael" Panchang 500 / font cadangan (diukur di Chrome).
+   Arial: Windows/macOS. Roboto: Android (Arial tidak ada di sana). */
+@font-face {
+  font-family: 'Panchang Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 500;
+  size-adjust: 154%;
+}
+@font-face {
+  font-family: 'Panchang Fallback Roboto';
+  src: local('Roboto'), local('Roboto-Regular');
+  font-weight: 500;
+  size-adjust: 166%;
+}

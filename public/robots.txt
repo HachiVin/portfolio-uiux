@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kevinderafael-design.vercel.app/sitemap.xml

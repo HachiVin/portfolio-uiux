@@ -1,15 +1,16 @@
-/* tokens.css: token DESIGN.md v1.1 §2–4. Sumber kebenaran tetap DESIGN.md;
+/* tokens.css: token DESIGN.md v1.2 §2–4. Sumber kebenaran tetap DESIGN.md;
    ubah dokumennya dulu sebelum mengubah nilai di sini.
-   Ukuran fluid: interpolasi linear dari viewport 360px ke 1440px. */
+   Aturan: tidak ada nilai warna di CSS lain selain lewat token ini. */
 
 :root {
   /* ── §2 Warna ─────────────────────────────── */
-  --kertas:  #F2EFE8; /* latar utama */
-  --tinta:   #141414; /* teks utama, latar section gelap */
-  --kobalt:  #2B3BF0; /* aksen tunggal: link, tombol utama, sorotan */
-  --abu:     #5E5C57; /* teks sekunder, label mono */
-  --mentega: #F2C94C; /* HANYA di latar tinta */
-  --garis:   #D9D4C9; /* garis pemisah dekoratif */
+  --kertas:        #F2EFE8; /* latar utama */
+  --kertas-redup:  #E4E0D7; /* panel di atas kertas (latar kartu proyek) */
+  --tinta:         #141414; /* teks utama, latar section gelap */
+  --kobalt:        #2B3BF0; /* aksen tunggal: link, tombol utama, sorotan */
+  --abu:           #5E5C57; /* teks sekunder, teks kecil/meta */
+  --mentega:       #F2C94C; /* HANYA di latar tinta */
+  --garis:         #D9D4C9; /* garis pemisah dekoratif */
 
   /* Peran (alias semantik) */
   --color-bg:         var(--kertas);
@@ -21,50 +22,68 @@
   --color-focus:      var(--kobalt);
 
   /* ── §3 Tipografi: keluarga ───────────────── */
-  --font-display: 'Panchang', 'Familjen Grotesk', system-ui, sans-serif;
+  /* Panchang HANYA untuk nama di hero. */
+  --font-display: 'Panchang', 'Panchang Fallback', 'Panchang Fallback Roboto', system-ui, sans-serif;
   --font-body:    'Familjen Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Fragment Mono HANYA untuk data di halaman proyek (hex, ukuran font). */
   --font-mono:    'Fragment Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
   --weight-regular:  400;
   --weight-medium:   500;
   --weight-semibold: 600;
-  --weight-bold:     700;
 
-  /* ── §3 Tipografi: skala ──────────────────── */
-  /* Display: Panchang 700, nama di hero */
-  --text-display:    clamp(2.75rem, 9vw, 8rem);           /* 44 → 128 */
-  --leading-display: 0.95;
+  /* ── §3 Skala ukuran (rasio ±1,25) ────────── */
+  --step--1: 0.875rem;  /* 14  teks kecil / meta */
+  --step-0:  1.0625rem; /* 17  isi */
+  --step-1:  1.3125rem; /* 21  lead, H3 HP */
+  --step-2:  1.6875rem; /* 27  H3 desktop */
+  --step-3:  2.125rem;  /* 34  H1 HP */
+  --step-4:  2.75rem;   /* 44  H2 maks */
+  --step-5:  3.5rem;    /* 56  H1 & judul Kontak maks */
+
+  /* Display: nama di hero (Panchang 500) */
+  --text-display:     clamp(3rem, 7vw, 6.5rem);     /* 48 → 104 */
+  --leading-display:  0.92;
   --tracking-display: -0.02em;
 
-  /* H1: Panchang 500, judul halaman proyek */
-  --text-h1:    clamp(2.25rem, 5vw, 4.5rem);              /* 36 → 72 */
-  --leading-h1: 1.0;
-  --tracking-h1: -0.01em;
+  /* Peran di bawah nama (Familjen 500) */
+  --text-role: clamp(1.25rem, 1.2083rem + 0.1852vw, 1.375rem); /* 20 → 22 */
 
-  /* H2: Panchang 500, judul section */
-  --text-h2:    clamp(1.75rem, 3.5vw, 3rem);              /* 28 → 48 */
-  --leading-h2: 1.05;
-  --tracking-h2: 0;
+  /* H1 halaman proyek (Familjen 500) */
+  --text-h1:     clamp(var(--step-3), 4.2vw, var(--step-5)); /* 34 → 56 */
+  --leading-h1:  1.05;
+  --tracking-h1: -0.02em;
 
-  /* H3: Familjen 600, judul kartu/langkah */
-  --text-h3:    clamp(1.375rem, 1.2917rem + 0.3704vw, 1.625rem); /* 22 → 26 */
-  --leading-h3: 1.25;
+  /* H2 section (Familjen 500) */
+  --text-h2:     clamp(1.875rem, 3.2vw, var(--step-4));     /* 30 → 44 */
+  --leading-h2:  1.1;
+  --tracking-h2: -0.02em;
+
+  /* Judul section Kontak (Familjen 500) */
+  --text-contact: clamp(2rem, 4.2vw, var(--step-5));        /* 32 → 56 */
+
+  /* H3 kartu/langkah (Familjen 600) */
+  --text-h3:     clamp(var(--step-1), 1.1875rem + 0.5556vw, var(--step-2)); /* 21 → 27 */
+  --leading-h3:  1.25;
   --tracking-h3: -0.01em;
 
-  /* Lead: Familjen 400 */
-  --text-lead:    clamp(1.125rem, 1.0625rem + 0.2778vw, 1.3125rem); /* 18 → 21 */
-  --leading-lead: 1.55;
+  /* Lead */
+  --text-lead:    var(--step-1);  /* 21 */
+  --leading-lead: 1.5;
 
-  /* Body: Familjen 400 */
-  --text-body:    clamp(1rem, 0.9792rem + 0.0926vw, 1.0625rem);    /* 16 → 17 */
-  --leading-body: 1.65;
+  /* Isi */
+  --text-body:    var(--step-0);  /* 17 */
+  --leading-body: 1.6;
 
-  /* Label: Fragment Mono 400, huruf kecil */
-  --text-label:    clamp(0.8125rem, 0.7917rem + 0.0926vw, 0.875rem); /* 13 → 14 */
-  --leading-label: 1.4;
-  --tracking-label: 0.02em;
+  /* Teks kecil / meta: Familjen 400, abu, huruf normal */
+  --text-small:    var(--step--1); /* 14 */
+  --leading-small: 1.45;
 
-  /* Button: Familjen 500 */
+  /* Data mono (halaman proyek saja) */
+  --text-mono:     var(--step--1); /* 14 */
+  --leading-mono:  1.4;
+
+  /* Tombol */
   --text-button:    1rem; /* 16 */
   --leading-button: 1;
 
