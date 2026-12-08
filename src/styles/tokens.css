@@ -20,6 +20,15 @@
   --wb-4: #D8CBB4;
   --wb-5: #F7F3EC;
   --wb-6: #9A3B24;
+  /* Primitives ARKANA (arkana/DESIGN.md §2.1), hanya untuk spesimen di halaman proyeknya */
+  --ak-1: #14171A;
+  --ak-2: #2A3038;
+  --ak-3: #5B6168;
+  --ak-4: #E9E7E2;
+  --ak-5: #FAFAF8;
+  --ak-6: #FF5A1F;
+  --ak-7: #C2410C;
+  --ak-8: #FFE8DE;
   --garis:         #D9D4C9; /* garis pemisah dekoratif */
 
   /* Peran (alias semantik) */
@@ -34,7 +43,7 @@
   /* ── §3 Tipografi: keluarga ───────────────── */
   /* Anybody HANYA untuk nama di hero. */
   --font-display: 'Anybody', 'Anybody Fallback', 'Anybody Fallback Roboto', system-ui, sans-serif;
-  --font-body:    'Familjen Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body:    'Familjen Grotesk', 'Familjen Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   /* Fragment Mono HANYA untuk data di halaman proyek (hex, ukuran font). */
   --font-mono:    'Fragment Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
@@ -67,6 +76,10 @@
   /* Nama proyek di kartu Karya (Anybody) */
   --text-project:     clamp(2.5rem, 4.6vw, 4.5rem); /* 40 → 72 */
   --project-wdth-hover: 110;
+  /* H1 halaman proyek (Anybody, v1.5) */
+  --text-proj:        clamp(3.5rem, 10vw, 9rem);    /* 56 → 144 */
+  /* Angka ringkasan halaman proyek */
+  --text-stat:        clamp(2.75rem, 5vw, 4.5rem);  /* 44 → 72 */
 
   /* Peran di bawah nama (Familjen 500) */
   --text-role: clamp(1.25rem, 1.2083rem + 0.1852vw, 1.375rem); /* 20 → 22 */
@@ -163,6 +176,14 @@
 }
 
 /* Area gelap (seluruh beranda, footer): fokus mentega, link mentega/kertas (DESIGN §2, §10) */
+/* Kartu spesimen kertas di halaman proyek: teks tinta, kecil abu, fokus tinta (§2 v1.5). */
+.on-kertas {
+  --color-bg:         var(--kertas);
+  --color-text:       var(--tinta);
+  --color-text-muted: var(--abu);
+  --color-accent:     var(--tinta);
+  --color-focus:      var(--tinta);
+}
 .on-tinta {
   --color-bg:         var(--tinta);
   --color-text:       var(--kertas);

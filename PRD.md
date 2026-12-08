@@ -1,6 +1,6 @@
 # PRD.md — Portofolio UI/UX Kevin De Rafael
 
-> v1.4 · 2026-12-08 · Pemilik: Kevin De Rafael Rio Aryanto
+> v1.5 · 2026-12-08 · Pemilik: Kevin De Rafael Rio Aryanto
 > Situs portofolio desain web UI/UX untuk klien freelance (order masuk lewat rekan desainer grafis). Terpisah dari portofolio AI Engineer.
 
 ---
@@ -25,7 +25,7 @@ Mayoritas dibuka dari **HP** (link dari WhatsApp) → desain mobile-first.
 
 - Nama tampilan: **Kevin De Rafael**. Nama lengkap hanya di bagian Tentang.
 - Peran: **Desainer UI/UX** (yang juga membangun desainnya sampai live).
-- Bahasa: **Indonesia** saja.
+- Bahasa: **Indonesia** saja; istilah teknis tetap bahasa Inggris (UI/UX design, web development, design system, components, Performance, Accessibility, dll.; aturan lengkap DESIGN.md §12).
 - Jasa dan harga: **tidak ditampilkan** di versi ini.
 
 ## 4. Halaman
@@ -39,24 +39,26 @@ Mayoritas dibuka dari **HP** (link dari WhatsApp) → desain mobile-first.
 
 ## 5. Beranda (urutan section)
 
-1. **Hero "Dek karya 3D"** (latar tinta): nama, peran, satu kalimat posisi, tombol "Lihat karya" + "Hubungi saya". Di sampingnya dek berisi 4 layar karya asli (Wastu Bali dan ARKANA) dalam ruang 3D CSS, tiap kartu link ke proyeknya (DESIGN.md §7).
+1. **Hero "Dek karya 3D"** (latar tinta): nama, peran, satu kalimat posisi ("Lulusan Teknik Informatika yang berfokus pada UI/UX design dan web development, …"; kata kunci disorot mentega), tombol "Lihat karya" + "Hubungi saya". Di sampingnya dek berisi 4 layar karya asli (Wastu Bali dan ARKANA) dalam ruang 3D CSS, tiap kartu link ke proyeknya (DESIGN.md §7).
 2. **Karya**: 2 kartu proyek besar bertumpuk (Wastu Bali, lalu ARKANA) dengan gambar, judul, label jenis proyek, satu kalimat hasil. Tanpa nomor urut di kartu. Kartu dek hero mendarat menjadi gambar kartu ini (desktop).
-3. **Cara saya bekerja**: 4 langkah (Audit → Sistem → Bangun → Uji), masing-masing 1–2 kalimat, tiap langkah dengan artefak asli Wastu Bali (temuan audit, palet, slider sebelum/sesudah, skor Lighthouse).
-4. **Tentang**: dua foto (dek kecil), paragraf singkat, alat yang dipakai.
+3. **Cara saya bekerja**: 4 langkah (Audit → Design System → Build → Testing), masing-masing 1–2 kalimat, tiap langkah dengan artefak asli Wastu Bali (temuan audit, palet, slider sebelum/sesudah, skor Lighthouse).
+4. **Tentang**: dua foto (dek kecil), dua paragraf singkat (latar pendidikan; kerja tim di organisasi kampus), tools yang dipakai.
 5. **Kontak**: ajakan besar "Ayo bikin websitemu." + tombol "Kirim email" dan "Salin email".
 6. **Footer**: © 2026, link ke portofolio AI Engineer (https://kevinderafael.vercel.app), kredit font/ikon.
 
 ## 6. Halaman proyek (template sama untuk keduanya)
 
-1. Judul, label jenis proyek, tahun, peran, alat.
-2. Mockup utama dalam bingkai laptop + HP.
-3. **Ringkasan**: masalah → solusi → hasil (2–3 kalimat + 3 angka).
-4. **Konteks**: kondisi awal (Wastu Bali: screenshot sebelum/sesudah dengan slider geser).
-5. **Proses**: 3–5 langkah, masing-masing dengan screenshot.
-6. **Sistem desain**: palet yang bisa diklik untuk menyalin hex, spesimen font, contoh komponen.
-7. **Keputusan penting**: 3–4 keputusan + alasannya.
-8. **Hasil**: angka (Lighthouse, ukuran, dll.), lalu tombol **Live demo** / **Lihat prototype Figma** + link repo GitHub (Wastu Bali).
-9. **Proyek berikutnya**: kartu ke proyek lainnya.
+Gaya gelap yang sama dengan beranda (DESIGN.md §8); H1 nama proyek dalam Anybody.
+
+1. **Header**: H1, label jenis proyek, baris meta (peran · tools · 2026), mockup laptop + HP besar.
+2. **Ringkasan**: masalah → solusi → hasil (2–3 kalimat + 3 angka besar yang menghitung naik).
+3. **Konteks**: Wastu Bali = slider sebelum/sesudah + tabel audit singkat; ARKANA = brief perusahaan fiktif + audiens dari PRD-nya.
+4. **Proses**: 4–5 langkah, masing-masing dengan screen; workflow AI disebut jujur (Claude untuk arahan & review, Claude Code untuk eksekusi).
+5. **Design system**: palet yang bisa diklik untuk menyalin hex, spesimen font proyek, contoh components.
+6. **Keputusan penting**: 3–4 keputusan + alasannya.
+7. **Hasil**: Wastu Bali = tabel Lighthouse live; ARKANA = hasil QA. Lalu tombol **Live demo** / **Lihat prototype** + **Repo GitHub** (Wastu Bali) dan catatan kejujuran.
+8. **Proyek berikutnya**: kartu besar ke proyek lainnya.
+- Screen penuh (beranda Wastu Bali, landing ARKANA) tampil di frame yang bisa di-scroll; semua gambar lazy kecuali header; Open Graph image 1200×630 per halaman.
 
 ### Isi per proyek
 
@@ -64,9 +66,9 @@ Mayoritas dibuka dari **HP** (link dari WhatsApp) → desain mobile-first.
 |---|---|---|
 | Label | Redesign tugas kampus · hotel fiktif | Proyek konsep · perusahaan fiktif |
 | Peran | Desainer UI/UX + front-end developer | Desainer UI/UX |
-| Alat | Claude, Claude Code, Playwright, Lighthouse, Vercel | Figma, FigCraft, Claude, Claude Code |
+| Tools | Claude, Claude Code, Playwright, Lighthouse, Vercel | Figma, FigCraft, Claude, Claude Code |
 | Tombol | Live demo: https://wastu-bali.vercel.app · Repo: https://github.com/HachiVin/wastu-bali | Lihat prototype (versi Indonesia): https://www.figma.com/proto/OU1kq1oOXSSaZlYTRnBvBM/ARKANA-%E2%80%94-Landing-Page?node-id=16-1064&viewport=162%2C321%2C0.39&t=u6xTWmgmckn0hXYU-1&scaling=scale-down&content-scaling=fixed&page-id=4%3A4 |
-| Sumber isi | Studi kasus Wastu Bali (Claude Doc) + DESIGN.md + decisions.md | Studi kasus ARKANA (Claude Doc) + PRD/DESIGN.md ARKANA |
+| Sumber isi | `wb-hotel/`: README.md, DESIGN.md, REFRESH-PLAN.md, decisions.md, photo-list.md, laporan Lighthouse live | `arkana/`: PRD.md, DESIGN.md, decisions.md, QA-REPORT.md, PROGRESS.md |
 | Screenshot | Diambil Claude Code dari situs live (desktop 1440, HP 390, per section) | Export PNG 2x dari Figma oleh Kevin → `assets-source/arkana/` |
 
 **Kejujuran:** kedua proyek diberi label jelas sebagai proyek konsep/fiktif. Tidak ada logo klien, testimoni, atau angka karangan. Semua angka di halaman proyek berasal dari dokumen proyek.
@@ -115,6 +117,7 @@ Daftar jasa dan harga, blog, bahasa Inggris, form kontak, CMS, proyek Pasar Jong
 | Paragraf Tentang (disetujui Kevin) | Draf Claude → Kevin | ⏳ |
 
 ## 12. Changelog
+- v1.5 (2026-12-08): aturan bahasa (istilah teknis Inggris); lead hero dan paragraf Tentang baru; urutan isi halaman proyek diperinci (gaya gelap, H1 Anybody, angka menghitung naik, frame scroll, OG per halaman).
 - v1.4 (2026-12-08): beranda gelap seluruhnya; isi section Karya, Proses, Tentang, Kontak diperinci (lihat DESIGN.md v1.4).
 - v1.3 (2026-12-08): hero diganti ke konsep "Dek karya 3D" (CSS 3D + GSAP, tanpa Three.js); font display Anybody di-host sendiri menggantikan Panchang/Fontshare.
 - v1.2 (2026-12-08): kartu proyek tanpa nomor urut ("01 ·", "02 ·"); label jadi "Redesign tugas kampus · 2026" dan "Proyek konsep · 2026".

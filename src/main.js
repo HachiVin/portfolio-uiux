@@ -4,6 +4,7 @@ import './styles/base.css';
 import './styles/components.css';
 import './hero.js';
 import './home.js';
+import './project.js';
 import { copyText } from './lib/copy.js';
 
 // Navbar (DESIGN §5.1): di beranda transparan + teks kertas selama di atas hero tinta,

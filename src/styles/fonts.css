@@ -32,3 +32,34 @@
   font-weight: 820;
   size-adjust: 88.2%;
 }
+
+/* Cadangan Familjen Grotesk (v1.5): Arial dengan size-adjust terukur, supaya teks yang dibungkus
+   tidak berganti jumlah baris saat Familjen masuk (CLS). Rasio = lebar Familjen / Arial pada
+   kalimat contoh situs (diukur di Chrome); ascent/descent disamakan dengan Familjen. */
+@font-face {
+  font-family: 'Familjen Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 400;
+  size-adjust: 93.6%;
+  ascent-override: 110%;
+  descent-override: 24.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Familjen Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 500;
+  size-adjust: 96.1%;
+  ascent-override: 107.2%;
+  descent-override: 23.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Familjen Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600;
+  size-adjust: 91.2%;
+  ascent-override: 112.9%;
+  descent-override: 25.2%;
+  line-gap-override: 0%;
+}
