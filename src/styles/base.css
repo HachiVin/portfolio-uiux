@@ -48,6 +48,22 @@ main:focus { outline: none; }
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-display);
 }
+/* Anybody level 2: H2 section beranda. --wdth dianimasikan JS (150 → 72) saat masuk layar.
+   Baris dikunci: HP `pre` (patah hanya di ⏎ pada sumber), ≥ 768px `nowrap` (§3 v1.4). */
+.t-section {
+  --wdth: var(--display-wdth);
+  font-family: var(--font-display);
+  font-weight: var(--section-wght);
+  font-size: var(--text-section);
+  font-variation-settings: "wdth" var(--wdth), "wght" var(--section-wght);
+  line-height: var(--leading-section);
+  letter-spacing: var(--tracking-display);
+  white-space: pre;
+  -webkit-text-stroke: 0.5px currentColor;
+}
+@media (min-width: 768px) {
+  .t-section { white-space: nowrap; }
+}
 .t-role {
   font-weight: var(--weight-medium);
   font-size: var(--text-role);

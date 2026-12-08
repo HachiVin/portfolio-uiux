@@ -3,6 +3,8 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';
 import './hero.js';
+import './home.js';
+import { copyText } from './lib/copy.js';
 
 // Navbar (DESIGN §5.1): di beranda transparan + teks kertas selama di atas hero tinta,
 // lalu latar kertas setelah lewat hero. Halaman lain: solid setelah scroll.
@@ -20,23 +22,6 @@ if (header && heroSection) {
 }
 
 // Salin email (PRD §7, DESIGN §5.10): ikon mail → check 2 detik + pesan aria-live.
-async function copyText(text) {
-  if (navigator.clipboard && window.isSecureContext) {
-    await navigator.clipboard.writeText(text);
-    return;
-  }
-  const field = document.createElement('textarea');
-  field.value = text;
-  field.setAttribute('readonly', '');
-  field.style.position = 'fixed';
-  field.style.opacity = '0';
-  document.body.append(field);
-  field.select();
-  const ok = document.execCommand('copy');
-  field.remove();
-  if (!ok) throw new Error('copy gagal');
-}
-
 document.querySelectorAll('[data-copy-email]').forEach((button) => {
   const status = document.getElementById(button.dataset.status);
   let timer;

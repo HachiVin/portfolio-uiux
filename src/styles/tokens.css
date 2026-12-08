@@ -1,4 +1,4 @@
-/* tokens.css: token DESIGN.md v1.3 §2–4. Sumber kebenaran tetap DESIGN.md;
+/* tokens.css: token DESIGN.md v1.4 §2–4. Sumber kebenaran tetap DESIGN.md;
    ubah dokumennya dulu sebelum mengubah nilai di sini.
    Aturan: tidak ada nilai warna di CSS lain selain lewat token ini. */
 
@@ -6,10 +6,20 @@
   /* ── §2 Warna ─────────────────────────────── */
   --kertas:        #F2EFE8; /* latar utama */
   --kertas-redup:  #E4E0D7; /* panel di atas kertas (latar kartu proyek) */
-  --tinta:         #141414; /* teks utama, latar section gelap (hero, kontak, footer) */
-  --kobalt:        #2B3BF0; /* aksen tunggal: link, tombol utama, sorotan */
+  --tinta:         #141414; /* latar seluruh beranda; teks di atas mentega & di halaman proyek */
+  --permukaan-1:   #1C1C1A; /* lapis 1 di atas tinta: kartu proyek, panel proses */
+  --permukaan-2:   #24241F; /* lapis 2: chip, latar foto, trek cincin, garis tepi halus */
+  --kobalt:        #2B3BF0; /* aksen di kertas (halaman proyek saja), tidak di beranda */
   --abu:           #5E5C57; /* teks sekunder, teks kecil/meta */
-  --mentega:       #F2C94C; /* HANYA di latar tinta */
+  --mentega:       #F2C94C; /* aksen beranda, HANYA di atas tinta/permukaan */
+
+  /* Palet Wastu Bali: artefak yang dipamerkan (panel Proses), BUKAN warna UI. */
+  --wb-1: #2B2622;
+  --wb-2: #5A4636;
+  --wb-3: #B08A4A;
+  --wb-4: #D8CBB4;
+  --wb-5: #F7F3EC;
+  --wb-6: #9A3B24;
   --garis:         #D9D4C9; /* garis pemisah dekoratif */
 
   /* Peran (alias semantik) */
@@ -48,6 +58,15 @@
   --display-wdth:       72;   /* akhir animasi masuk */
   --display-wdth-start: 150;  /* awal animasi masuk */
   --display-wght:       820;
+
+  /* H2 section beranda (Anybody, display level 2) */
+  --text-section:     clamp(3rem, 7vw, 7rem);       /* 48 → 112 */
+  --leading-section:  0.9;
+  --section-wght:     800;
+
+  /* Nama proyek di kartu Karya (Anybody) */
+  --text-project:     clamp(2.5rem, 4.6vw, 4.5rem); /* 40 → 72 */
+  --project-wdth-hover: 110;
 
   /* Peran di bawah nama (Familjen 500) */
   --text-role: clamp(1.25rem, 1.2083rem + 0.1852vw, 1.375rem); /* 20 → 22 */
@@ -143,7 +162,7 @@
   }
 }
 
-/* Section gelap (Hero, Kontak, footer): fokus mentega, link mentega/kertas (DESIGN §2, §10) */
+/* Area gelap (seluruh beranda, footer): fokus mentega, link mentega/kertas (DESIGN §2, §10) */
 .on-tinta {
   --color-bg:         var(--tinta);
   --color-text:       var(--kertas);

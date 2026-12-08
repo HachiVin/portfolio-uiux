@@ -1,5 +1,5 @@
 // Hero "Dek karya 3D" (DESIGN.md §7): fase 1 (masuk) dan fase 2 (ikut kursor).
-// Fase 3 (scroll/pin/Flip) menyusul. Hanya transform & opacity; will-change hanya selama animasi.
+// Fase 3 (scroll + pin + mendarat) ada di home.js. Hanya transform & opacity; will-change hanya selama animasi.
 import { gsap } from 'gsap';
 
 const root = document.documentElement;
@@ -65,7 +65,9 @@ function follow() {
   let visible = true;
 
   const apply = () => {
-    rig.style.transform = `rotateY(${cur.ry.toFixed(3)}deg) rotateX(${cur.rx.toFixed(3)}deg)`;
+    // Variabel, bukan transform langsung: fase 3 mengalikannya dengan --flat (DESIGN §7.2).
+    rig.style.setProperty('--ry', `${cur.ry.toFixed(3)}deg`);
+    rig.style.setProperty('--rx', `${cur.rx.toFixed(3)}deg`);
   };
   const tick = (t) => {
     const dt = last ? Math.min(t - last, 64) : 16.7;
@@ -135,7 +137,8 @@ function follow() {
     stop();
     Object.assign(cur, REST);
     Object.assign(tgt, REST);
-    rig.style.transform = ''; // kembali ke pose dasar dari CSS
+    rig.style.removeProperty('--ry'); // kembali ke pose dasar dari CSS
+    rig.style.removeProperty('--rx');
   };
   function onVisibility() {
     if (document.hidden) stop();

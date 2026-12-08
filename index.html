@@ -23,13 +23,12 @@
   <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('deck-pre');setTimeout(function(){d.classList.remove('deck-pre')},4000)}</script>
 <!-- @include head.html -->
 </head>
-<body>
+<body class="beranda on-tinta">
 <!-- @include nav.html -->
-  <div class="guides" aria-hidden="true"><div class="guides__frame"></div></div>
 
   <main id="konten" tabindex="-1">
     <!-- 1. Hero: "Dek karya 3D" (DESIGN §7) -->
-    <section class="hero on-tinta" aria-labelledby="hero-judul" data-hero>
+    <section class="hero" aria-labelledby="hero-judul" data-hero>
       <div class="container hero__inner">
         <h1 class="t-display hero__title" id="hero-judul">Kevin De
 Rafael</h1>
@@ -90,95 +89,191 @@ Rafael</h1>
       </div>
     </section>
 
-    <!-- 2. Karya -->
-    <section class="section" id="karya" aria-labelledby="karya-judul">
+    <!-- 2. Karya: kartu bertumpuk (DESIGN §5.3) -->
+    <section class="section work" id="karya" aria-labelledby="karya-judul">
       <div class="container">
-        <h2 class="t-h2" id="karya-judul">Karya pilihan</h2>
-
-        <div class="work-grid">
-          <article class="project-card">
-            <div class="project-card__media">
-              <div class="laptop">
-                <div class="laptop__screen">
-                  <picture>
-                    <source type="image/webp" srcset="/img/wastu-bali/wastu-bali-desktop-hero-640.webp 640w, /img/wastu-bali/wastu-bali-desktop-hero-1024.webp 1024w, /img/wastu-bali/wastu-bali-desktop-hero-1600.webp 1600w, /img/wastu-bali/wastu-bali-desktop-hero-2400.webp 2400w" sizes="(min-width: 1440px) 430px, (min-width: 768px) 31vw, 62vw">
-                    <img src="/img/wastu-bali/wastu-bali-desktop-hero-1024.jpg" srcset="/img/wastu-bali/wastu-bali-desktop-hero-640.jpg 640w, /img/wastu-bali/wastu-bali-desktop-hero-1024.jpg 1024w, /img/wastu-bali/wastu-bali-desktop-hero-1600.jpg 1600w, /img/wastu-bali/wastu-bali-desktop-hero-2400.jpg 2400w" sizes="(min-width: 1440px) 430px, (min-width: 768px) 31vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Beranda situs Wastu Bali di layar laptop: foto kamar berkelambu dengan judul Rumah Bali, dibangun dengan rasa.">
-                  </picture>
-                </div>
-                <svg class="laptop__base" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0h1000v14c0 12-10 22-24 22H24C10 36 0 26 0 14z"/><rect class="laptop__notch" x="430" y="0" width="140" height="8" rx="4"/></svg>
+        <h2 class="t-section" id="karya-judul" data-signature>Karya pilihan</h2>
+        <div class="work-stack">
+          <article class="work-card" data-work-card>
+            <div class="work-card__inner" data-tilt>
+              <div class="work-card__media" data-land-target="0">
+              <picture>
+                <source type="image/webp" srcset="/img/wastu-bali/wastu-bali-desktop-hero-640.webp 640w, /img/wastu-bali/wastu-bali-desktop-hero-1024.webp 1024w, /img/wastu-bali/wastu-bali-desktop-hero-1600.webp 1600w, /img/wastu-bali/wastu-bali-desktop-hero-2400.webp 2400w" sizes="(min-width: 1440px) 740px, (min-width: 1024px) 52vw, calc(100vw - 72px)">
+                <img src="/img/wastu-bali/wastu-bali-desktop-hero-1024.jpg" srcset="/img/wastu-bali/wastu-bali-desktop-hero-640.jpg 640w, /img/wastu-bali/wastu-bali-desktop-hero-1024.jpg 1024w, /img/wastu-bali/wastu-bali-desktop-hero-1600.jpg 1600w, /img/wastu-bali/wastu-bali-desktop-hero-2400.jpg 2400w" sizes="(min-width: 1440px) 740px, (min-width: 1024px) 52vw, calc(100vw - 72px)" width="1600" height="1000" loading="lazy" decoding="async" alt="Beranda situs Wastu Bali: foto kamar berkelambu dengan judul Rumah Bali, dibangun dengan rasa.">
+              </picture>
               </div>
+              <div class="work-card__body">
+                <p class="t-small work-card__meta">Redesign tugas kampus · 2026</p>
+                <h3 class="work-card__title"><a class="work-card__link" href="/karya/wastu-bali/">Wastu Bali</a></h3>
+                <p class="work-card__text">Dari tugas kampus 49 MB menjadi situs hotel 3,75 MB dengan skor aksesibilitas 100.</p>
+                <span class="work-card__more" aria-hidden="true">Lihat proyek<!-- @icon arrow-right --></span>
+              </div>
+              <span class="work-card__badge" aria-hidden="true">Lihat proyek</span>
             </div>
-            <p class="t-small project-card__meta">Redesign tugas kampus · 2026</p>
-            <h3 class="t-h3 project-card__title"><a class="project-card__link" href="/karya/wastu-bali/">Wastu Bali</a></h3>
-            <p class="project-card__text">Dari tugas kampus 49 MB menjadi situs hotel 3,75 MB dengan skor aksesibilitas 100.</p>
-            <span class="project-card__more" aria-hidden="true">Lihat proyek<!-- @icon arrow-right --></span>
+            <div class="work-card__shade" aria-hidden="true"></div>
           </article>
-
-          <article class="project-card">
-            <div class="project-card__media">
-              <div class="laptop">
-                <div class="laptop__screen">
-                  <picture>
-                    <source type="image/webp" srcset="/img/arkana/arkana-hero-640.webp 640w, /img/arkana/arkana-hero-1024.webp 1024w, /img/arkana/arkana-hero-1440.webp 1440w" sizes="(min-width: 1440px) 430px, (min-width: 768px) 31vw, 62vw">
-                    <img src="/img/arkana/arkana-hero-1024.jpg" srcset="/img/arkana/arkana-hero-640.jpg 640w, /img/arkana/arkana-hero-1024.jpg 1024w, /img/arkana/arkana-hero-1440.jpg 1440w" sizes="(min-width: 1440px) 430px, (min-width: 768px) 31vw, 62vw" width="1440" height="900" loading="lazy" decoding="async" alt="Hero landing page ARKANA di layar laptop: foto mata bor CNC dan judul Presisi hingga mikron.">
-                  </picture>
-                </div>
-                <svg class="laptop__base" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0h1000v14c0 12-10 22-24 22H24C10 36 0 26 0 14z"/><rect class="laptop__notch" x="430" y="0" width="140" height="8" rx="4"/></svg>
+          <article class="work-card" data-work-card>
+            <div class="work-card__inner" data-tilt>
+              <div class="work-card__media" data-land-target="1">
+              <picture>
+                <source type="image/webp" srcset="/img/arkana/arkana-hero-640.webp 640w, /img/arkana/arkana-hero-1024.webp 1024w, /img/arkana/arkana-hero-1440.webp 1440w" sizes="(min-width: 1440px) 740px, (min-width: 1024px) 52vw, calc(100vw - 72px)">
+                <img src="/img/arkana/arkana-hero-1024.jpg" srcset="/img/arkana/arkana-hero-640.jpg 640w, /img/arkana/arkana-hero-1024.jpg 1024w, /img/arkana/arkana-hero-1440.jpg 1440w" sizes="(min-width: 1440px) 740px, (min-width: 1024px) 52vw, calc(100vw - 72px)" width="1600" height="1000" loading="lazy" decoding="async" alt="Hero landing page ARKANA: foto mata bor CNC dan judul Presisi hingga mikron.">
+              </picture>
               </div>
+              <div class="work-card__body">
+                <p class="t-small work-card__meta">Proyek konsep · 2026</p>
+                <h3 class="work-card__title"><a class="work-card__link" href="/karya/arkana/">ARKANA</a></h3>
+                <p class="work-card__text">Landing page manufaktur B2B dengan design system 22 komponen dan 150 varian, dirancang di Figma.</p>
+                <span class="work-card__more" aria-hidden="true">Lihat proyek<!-- @icon arrow-right --></span>
+              </div>
+              <span class="work-card__badge" aria-hidden="true">Lihat proyek</span>
             </div>
-            <p class="t-small project-card__meta">Proyek konsep · 2026</p>
-            <h3 class="t-h3 project-card__title"><a class="project-card__link" href="/karya/arkana/">ARKANA</a></h3>
-            <p class="project-card__text">Landing page manufaktur B2B dengan design system 22 komponen dan 150 varian, dirancang di Figma.</p>
-            <span class="project-card__more" aria-hidden="true">Lihat proyek<!-- @icon arrow-right --></span>
+            <div class="work-card__shade" aria-hidden="true"></div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. Cara saya bekerja -->
-    <section class="section" id="proses" aria-labelledby="proses-judul">
+    <!-- 3. Cara saya bekerja: 4 panel artefak (DESIGN §5.8) -->
+    <section class="section process" id="proses" aria-labelledby="proses-judul" data-process>
       <div class="container">
-        <h2 class="t-h2" id="proses-judul">Cara saya bekerja</h2>
-        <ol class="steps">
-          <li class="step">
-            <div class="step__rail" aria-hidden="true"><span class="t-small">01</span><span class="step__line"></span></div>
-            <h3 class="t-h3">Audit</h3>
-            <p>Saya mulai dari kondisi sekarang: apa yang lambat, rusak, atau membingungkan bagi pengunjung.</p>
+        <h2 class="t-section" id="proses-judul" data-signature>Cara saya
+bekerja</h2>
+      </div>
+      <div class="process__viewport">
+        <ol class="process__track" data-process-track>
+          <li class="panel" data-panel>
+            <div class="panel__text">
+              <span class="t-small panel__num">01</span>
+              <h3 class="t-h3">Audit</h3>
+              <p>Saya mulai dari kondisi sekarang: apa yang lambat, rusak, atau membingungkan bagi pengunjung.</p>
+            </div>
+            <figure class="panel__visual audit">
+              <div class="audit__shot">
+              <picture>
+                <source type="image/webp" srcset="/img/wastu-bali/wastu-bali-desktop-sebelum-beranda-640.webp 640w, /img/wastu-bali/wastu-bali-desktop-sebelum-beranda-1024.webp 1024w" sizes="(min-width: 1024px) 560px, calc(100vw - 80px)">
+                <img src="/img/wastu-bali/wastu-bali-desktop-sebelum-beranda-1024.jpg" srcset="/img/wastu-bali/wastu-bali-desktop-sebelum-beranda-640.jpg 640w, /img/wastu-bali/wastu-bali-desktop-sebelum-beranda-1024.jpg 1024w" sizes="(min-width: 1024px) 560px, calc(100vw - 80px)" width="1600" height="1000" loading="lazy" decoding="async" alt="Beranda lama WB Hotel sebelum redesign: foto kamar berkelambu yang gelap dengan judul Explore your destination.">
+              </picture>
+                <div aria-hidden="true"><span class="audit__pin" style="--x: 22%; --y: 36%">1</span><span class="audit__pin" style="--x: 52%; --y: 53%">2</span><span class="audit__pin" style="--x: 86%; --y: 5%">3</span></div>
+              </div>
+              <figcaption>
+                <p class="t-small audit__src">Temuan audit beranda lama Wastu Bali</p>
+                <ol class="t-small audit__notes">
+                  <li>Foto 1–6 MB, total 49 MB</li>
+                  <li>Teks tipis abu-abu sulit dibaca</li>
+                  <li>Tidak responsif di HP</li>
+                </ol>
+              </figcaption>
+            </figure>
           </li>
-          <li class="step">
-            <div class="step__rail" aria-hidden="true"><span class="t-small">02</span><span class="step__line"></span></div>
-            <h3 class="t-h3">Sistem</h3>
-            <p>Warna, huruf, dan komponen ditulis jadi aturan dulu, supaya setiap halaman konsisten.</p>
+          <li class="panel" data-panel>
+            <div class="panel__text">
+              <span class="t-small panel__num">02</span>
+              <h3 class="t-h3">Sistem</h3>
+              <p>Warna, huruf, dan komponen ditulis jadi aturan dulu, supaya setiap halaman konsisten.</p>
+            </div>
+            <div class="panel__visual system">
+              <div class="system__palette">
+                <p class="t-small system__label" id="palet-wb">Palet Wastu Bali · klik untuk menyalin</p>
+                <ul class="swatches" aria-labelledby="palet-wb">
+                    <li><button class="swatch" type="button" style="--c: var(--wb-1)" data-hex="#2B2622" aria-label="Salin #2B2622"><span class="swatch__chip" aria-hidden="true"></span><span class="t-small swatch__hex">#2B2622</span></button></li>
+                    <li><button class="swatch" type="button" style="--c: var(--wb-2)" data-hex="#5A4636" aria-label="Salin #5A4636"><span class="swatch__chip" aria-hidden="true"></span><span class="t-small swatch__hex">#5A4636</span></button></li>
+                    <li><button class="swatch" type="button" style="--c: var(--wb-3)" data-hex="#B08A4A" aria-label="Salin #B08A4A"><span class="swatch__chip" aria-hidden="true"></span><span class="t-small swatch__hex">#B08A4A</span></button></li>
+                    <li><button class="swatch" type="button" style="--c: var(--wb-4)" data-hex="#D8CBB4" aria-label="Salin #D8CBB4"><span class="swatch__chip" aria-hidden="true"></span><span class="t-small swatch__hex">#D8CBB4</span></button></li>
+                    <li><button class="swatch" type="button" style="--c: var(--wb-5)" data-hex="#F7F3EC" aria-label="Salin #F7F3EC"><span class="swatch__chip" aria-hidden="true"></span><span class="t-small swatch__hex">#F7F3EC</span></button></li>
+                    <li><button class="swatch" type="button" style="--c: var(--wb-6)" data-hex="#9A3B24" aria-label="Salin #9A3B24"><span class="swatch__chip" aria-hidden="true"></span><span class="t-small swatch__hex">#9A3B24</span></button></li>
+                </ul>
+                <p class="t-small system__status" id="status-hex" role="status" aria-live="polite"></p>
+              </div>
+              <figure class="specimen">
+                <svg class="specimen__glyph" role="img" aria-label="Aa dalam huruf Switzer Medium" viewBox="6 -690 1217 713"><path fill="currentColor" d="M554 0H671L409 -680H278L16 0H128L186 -153H496ZM321 -506 341 -572 361 -506 462 -241H220Z M854 -359C864 -419 901 -457 970 -457C1052 -457 1088 -415 1088 -337V-325C992 -324 920 -318 849 -294C769 -267 729 -213 729 -140C729 -38 803 13 911 13C975 13 1044 -15 1089 -78C1090 -48 1093 -20 1101 0H1213C1201 -29 1195 -66 1195 -130V-338C1195 -462 1123 -547 978 -547C845 -547 764 -477 747 -359ZM837 -144C837 -205 883 -250 1088 -252V-228C1088 -142 1020 -71 931 -71C874 -71 837 -99 837 -144Z"/></svg>
+                <figcaption class="t-small">Switzer · huruf Wastu Bali</figcaption>
+              </figure>
+            </div>
           </li>
-          <li class="step">
-            <div class="step__rail" aria-hidden="true"><span class="t-small">03</span><span class="step__line"></span></div>
-            <h3 class="t-h3">Bangun</h3>
-            <p>Desain dikerjakan per halaman dan dicek di layar desktop maupun HP.</p>
+          <li class="panel" data-panel>
+            <div class="panel__text">
+              <span class="t-small panel__num">03</span>
+              <h3 class="t-h3">Bangun</h3>
+              <p>Desain dikerjakan per halaman dan dicek di layar desktop maupun HP.</p>
+            </div>
+            <div class="panel__visual">
+              <div class="compare" data-compare style="--p: 50">
+                <picture>
+                <source type="image/webp" srcset="/img/wastu-bali/wastu-bali-desktop-hero-640.webp 640w, /img/wastu-bali/wastu-bali-desktop-hero-1024.webp 1024w" sizes="(min-width: 1024px) 560px, calc(100vw - 80px)">
+                <img class="compare__img" src="/img/wastu-bali/wastu-bali-desktop-hero-1024.jpg" srcset="/img/wastu-bali/wastu-bali-desktop-hero-640.jpg 640w, /img/wastu-bali/wastu-bali-desktop-hero-1024.jpg 1024w" sizes="(min-width: 1024px) 560px, calc(100vw - 80px)" width="1600" height="1000" loading="lazy" decoding="async" alt="Sesudah: beranda baru Wastu Bali dengan judul Rumah Bali, dibangun dengan rasa.">
+              </picture>
+                <div class="compare__before">
+                <picture>
+                <source type="image/webp" srcset="/img/wastu-bali/wastu-bali-desktop-sebelum-beranda-640.webp 640w, /img/wastu-bali/wastu-bali-desktop-sebelum-beranda-1024.webp 1024w" sizes="(min-width: 1024px) 560px, calc(100vw - 80px)">
+                <img class="compare__img" src="/img/wastu-bali/wastu-bali-desktop-sebelum-beranda-1024.jpg" srcset="/img/wastu-bali/wastu-bali-desktop-sebelum-beranda-640.jpg 640w, /img/wastu-bali/wastu-bali-desktop-sebelum-beranda-1024.jpg 1024w" sizes="(min-width: 1024px) 560px, calc(100vw - 80px)" width="1600" height="1000" loading="lazy" decoding="async" alt="Sebelum: beranda lama WB Hotel dengan judul Explore your destination.">
+              </picture>
+                </div>
+                <span class="t-small compare__label compare__label--before" aria-hidden="true">Sebelum</span>
+                <span class="t-small compare__label compare__label--after" aria-hidden="true">Sesudah</span>
+                <div class="compare__handle" role="slider" tabindex="0" aria-label="Bandingkan beranda sebelum dan sesudah" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% tampilan sebelum" data-compare-handle><span class="compare__knob" aria-hidden="true"><!-- @icon chevrons-left-right --></span></div>
+              </div>
+            </div>
           </li>
-          <li class="step">
-            <div class="step__rail" aria-hidden="true"><span class="t-small">04</span><span class="step__line"></span></div>
-            <h3 class="t-h3">Uji</h3>
-            <p>Kecepatan, aksesibilitas, dan keterbacaan diukur dengan angka, bukan dikira-kira.</p>
+          <li class="panel" data-panel>
+            <div class="panel__text">
+              <span class="t-small panel__num">04</span>
+              <h3 class="t-h3">Uji</h3>
+              <p>Kecepatan, aksesibilitas, dan keterbacaan diukur dengan angka, bukan dikira-kira.</p>
+            </div>
+            <div class="panel__visual scores">
+              <ul class="scores__list" data-scores>
+                    <li class="score">
+                      <div class="ring" style="--a1: 180deg; --a2: 158.4deg" aria-hidden="true"><span class="ring__win ring__win--r"><span class="ring__fill"></span></span><span class="ring__win ring__win--l"><span class="ring__fill"></span></span></div>
+                      <span class="score__value">94</span>
+                      <span class="t-small score__label">Performa</span>
+                    </li>
+                    <li class="score">
+                      <div class="ring" style="--a1: 180deg; --a2: 180deg" aria-hidden="true"><span class="ring__win ring__win--r"><span class="ring__fill"></span></span><span class="ring__win ring__win--l"><span class="ring__fill"></span></span></div>
+                      <span class="score__value">100</span>
+                      <span class="t-small score__label">Aksesibilitas</span>
+                    </li>
+                    <li class="score">
+                      <div class="ring" style="--a1: 180deg; --a2: 180deg" aria-hidden="true"><span class="ring__win ring__win--r"><span class="ring__fill"></span></span><span class="ring__win ring__win--l"><span class="ring__fill"></span></span></div>
+                      <span class="score__value">100</span>
+                      <span class="t-small score__label">Praktik terbaik</span>
+                    </li>
+                    <li class="score">
+                      <div class="ring" style="--a1: 180deg; --a2: 180deg" aria-hidden="true"><span class="ring__win ring__win--r"><span class="ring__fill"></span></span><span class="ring__win ring__win--l"><span class="ring__fill"></span></span></div>
+                      <span class="score__value">100</span>
+                      <span class="t-small score__label">SEO</span>
+                    </li>
+              </ul>
+              <p class="t-small scores__src">Skor Lighthouse HP, beranda Wastu Bali di situs live</p>
+            </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 4. Tentang -->
+    <!-- 4. Tentang: dek foto (DESIGN §5.12) -->
     <section class="section" id="tentang" aria-labelledby="tentang-judul">
       <div class="container">
-        <h2 class="t-h2" id="tentang-judul">Tentang saya</h2>
+        <h2 class="t-section" id="tentang-judul" data-signature>Tentang saya</h2>
         <div class="about">
-          <figure class="about__photo duotone">
-            <picture>
-              <source type="image/webp" srcset="/img/profil/profil-depan-480.webp 480w, /img/profil/profil-depan-853.webp 853w" sizes="(min-width: 1024px) 440px, min(calc(100vw - 40px), 360px)">
-              <img class="duotone__img" src="/img/profil/profil-depan-480.png" srcset="/img/profil/profil-depan-480.png 480w, /img/profil/profil-depan-853.png 853w" sizes="(min-width: 1024px) 440px, min(calc(100vw - 40px), 360px)" width="853" height="1280" loading="lazy" decoding="async" alt="Foto Kevin De Rafael, berkacamata, mengenakan kemeja putih, dasi kupu-kupu, dan rompi hitam.">
-            </picture>
-            <picture class="duotone__color" aria-hidden="true">
-              <source type="image/webp" srcset="/img/profil/profil-depan-480.webp 480w, /img/profil/profil-depan-853.webp 853w" sizes="(min-width: 1024px) 440px, min(calc(100vw - 40px), 360px)">
-              <img src="/img/profil/profil-depan-480.png" srcset="/img/profil/profil-depan-480.png 480w, /img/profil/profil-depan-853.png 853w" sizes="(min-width: 1024px) 440px, min(calc(100vw - 40px), 360px)" width="853" height="1280" loading="lazy" decoding="async" alt="">
-            </picture>
-          </figure>
+          <div class="photo-deck" data-photo-deck>
+            <div class="photo-deck__rig" data-photo-rig>
+              <figure class="photo photo--back">
+              <picture>
+                <source type="image/webp" srcset="/img/profil/profil-wisuda-480.webp 480w, /img/profil/profil-wisuda-853.webp 853w" sizes="(min-width: 1024px) 360px, 60vw">
+                <img class="photo__img" src="/img/profil/profil-wisuda-853.jpg" srcset="/img/profil/profil-wisuda-480.jpg 480w, /img/profil/profil-wisuda-853.jpg 853w" sizes="(min-width: 1024px) 360px, 60vw" width="853" height="1280" loading="lazy" decoding="async" alt="Foto wisuda Kevin dari samping: berkacamata, toga hitam, selempang merah-kuning, dan lencana Universitas Duta Bangsa Surakarta.">
+              </picture>
+                <img class="photo__color" src="/img/profil/profil-wisuda-480.webp" width="853" height="1280" loading="lazy" decoding="async" alt="" aria-hidden="true">
+              </figure>
+              <figure class="photo photo--front">
+                <picture>
+                  <source type="image/webp" srcset="/img/profil/profil-depan-480.webp 480w, /img/profil/profil-depan-853.webp 853w" sizes="(min-width: 1024px) 360px, 60vw">
+                  <img class="photo__img" src="/img/profil/profil-depan-480.png" srcset="/img/profil/profil-depan-480.png 480w, /img/profil/profil-depan-853.png 853w" sizes="(min-width: 1024px) 360px, 60vw" width="853" height="1280" loading="lazy" decoding="async" alt="Foto Kevin De Rafael, berkacamata, mengenakan kemeja putih, dasi kupu-kupu, dan rompi hitam.">
+                </picture>
+                <img class="photo__color" src="/img/profil/profil-depan-480.webp" width="853" height="1280" loading="lazy" decoding="async" alt="" aria-hidden="true">
+              </figure>
+            </div>
+          </div>
           <div class="about__text">
             <p class="t-lead">Saya Kevin De Rafael Rio Aryanto, lulusan Teknik Informatika Universitas Duta Bangsa Surakarta. Selama kuliah saya mengerjakan desain visual untuk organisasi kampus, dan sekarang fokus pada desain web UI/UX. Latar belakang teknik membuat saya terbiasa merancang tampilan yang bukan hanya bagus di Figma, tapi juga bisa dibangun dan dipakai.</p>
             <h3 class="t-small about__tools-title">Alat yang saya pakai</h3>
@@ -190,10 +285,12 @@ Rafael</h1>
       </div>
     </section>
 
-    <!-- 5. Kontak -->
-    <section class="contact on-tinta" id="kontak" aria-labelledby="kontak-judul">
+    <!-- 5. Kontak (DESIGN §5.10) -->
+    <section class="section contact" id="kontak" aria-labelledby="kontak-judul" data-contact>
       <div class="container">
-        <h2 class="contact__title" id="kontak-judul">Punya website yang perlu dirapikan atau dibuat dari awal?</h2>
+        <h2 class="t-section contact__title" id="kontak-judul">Ayo bikin
+websitemu.</h2>
+        <p class="t-lead contact__lead">Punya website yang perlu dirapikan atau dibuat dari awal?</p>
         <p class="contact__email" id="alamat-email">kevinaryanto6103@gmail.com</p>
         <div class="actions">
           <a class="btn btn--on-dark" href="mailto:kevinaryanto6103@gmail.com?subject=Diskusi%20desain%20website">Kirim email<!-- @icon arrow-up-right --></a>
